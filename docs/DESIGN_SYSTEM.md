@@ -49,6 +49,20 @@ dipakai sebagai class, misalnya `bg-primary`, `text-ink`, `border-border`.
 - Kartu: radius 16px (`rounded-card`), bayangan lembut `shadow-card`.
 - Kontrol (input, tombol): radius 10px (`rounded-control`), tinggi minimal 44px.
 
+## Responsif & jarak
+
+| Layar | Lebar | Navigasi | Tata letak Beranda |
+|---|---|---|---|
+| HP | < 768px (`md` ke bawah) | Navigasi bawah + lembar "Lainnya", logo di header | 1 kolom; KPI 2×2 ringkas; status 3 + 2 kotak; Servis Berjalan = kartu |
+| Tablet | 768–1279px (`md`–`xl`) | Sidebar ikon (tooltip) | KPI 2 kolom (≥ 1024px: Omzet kiri + 2×2 kanan); status 5 kotak; Servis Berjalan = kartu 2 kolom (< 1024px) atau tabel |
+| Desktop | ≥ 1280px (`xl`) | Sidebar penuh + ilustrasi mobil (bila tinggi layar ≥ 760px) | Omzet + 2×2; status 5 kolom mendatar; tabel 6 kolom |
+
+- Jarak: 8px (kecil), 16px (standar, juga jarak antar-bagian di HP), 24px (antar-bagian di tablet/desktop).
+- Padding halaman: 16px HP, 24px tablet, 32px desktop. Padding kartu: 16px HP, 20px tablet/desktop (komponen `Card`).
+- Area sentuh minimal 44px (tab navigasi bawah 56px). Konten HP diberi jarak bawah setinggi navigasi + `env(safe-area-inset-bottom)`.
+- Angka KPI 26–28px, Omzet 32–40px (satu angka utama per layar). Teks isi 14px, keterangan 12px; label tidak dikecilkan di bawah 13px demi memuatkan kolom.
+- Setiap angka menyebut satuannya: "mobil", "WO", "transaksi", satuan sparepart dari data barang.
+
 ## Badge status Work Order
 
 | Status | Latar | Teks/ikon |

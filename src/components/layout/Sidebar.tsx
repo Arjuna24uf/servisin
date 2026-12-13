@@ -4,33 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AssetImage } from "@/components/AssetImage";
 import { isNavActive, type NavItem } from "@/features/navigation/navItems";
-import { cx } from "@/lib/cx";
 import { NavIcon } from "./NavIcon";
-
-type SidebarProps = {
-  items: NavItem[];
-  /** "rail" = sidebar desktop/tablet (hanya ikon di tablet), "drawer" = menu mobile. */
-  variant: "rail" | "drawer";
-  onNavigate?: () => void;
-};
 
 /** Menu yang dipisah garis dari menu di atasnya (sesuai referensi UI). */
 const SEPARATED_HREFS = new Set(["/pengaturan"]);
 
 /**
  * Logo horizontal: ikon mobil + tulisan SERVISIN + keterangan.
- * Di tablet (mode rail) hanya ikonnya yang tampil.
+ * Di tablet (sidebar ringkas) hanya ikonnya yang tampil.
  */
-function SidebarBrand({ isRail, onNavigate }: { isRail: boolean; onNavigate?: () => void }) {
+function SidebarBrand() {
   return (
-    <Link
-      href="/beranda"
-      onClick={onNavigate}
-      aria-label="SERVISIN, ke Beranda"
-      className={cx("flex items-center gap-2.5 rounded-control", isRail && "md:justify-center lg:justify-start")}
-    >
-      <AssetImage id="servisin-mark-light" alt="" displayWidth={58} className="shrink-0" priority />
-      <span className={cx("leading-none", isRail && "md:hidden lg:block")}>
+    <Link href="/beranda" aria-label="SERVISIN, ke Beranda" className="flex items-center justify-center gap-2.5 rounded-control xl:justify-start">
+      <AssetImage id="servisin-mark-light" alt="" displayWidth={56} className="shrink-0" priority />
+      <span className="hidden leading-none xl:block">
         <span className="block font-heading text-[22px] font-extrabold tracking-tight text-white">SERVISIN</span>
         <span className="mt-1 block text-[11px] font-medium text-white/75">Manajemen Bengkel Mobil</span>
       </span>
@@ -40,12 +27,12 @@ function SidebarBrand({ isRail, onNavigate }: { isRail: boolean; onNavigate?: ()
 
 /**
  * Ilustrasi mobil di dasar sidebar: berdiri di "lantai" dengan bayangan ban
- * dan sorot cahaya di belakangnya. Disembunyikan di layar yang pendek supaya
+ * dan sorot cahaya di belakangnya. Hanya di desktop yang cukup tinggi supaya
  * tidak menabrak menu.
  */
-function SidebarShowroom({ className }: { className?: string }) {
+function SidebarShowroom() {
   return (
-    <div className={cx("sidebar-showroom relative mt-auto h-[200px] shrink-0 overflow-hidden", className)} aria-hidden>
+    <div className="sidebar-showroom relative mt-auto hidden h-[200px] shrink-0 overflow-hidden xl:[@media(min-height:760px)]:block" aria-hidden>
       {/* garis tepi lantai */}
       <span className="absolute inset-x-6 bottom-[45px] h-px bg-linear-to-r from-transparent via-white/30 to-transparent" />
       {/* bayangan di bawah mobil: lebar & lembut, lalu inti gelap tepat di bawah ban */}
@@ -59,38 +46,36 @@ function SidebarShowroom({ className }: { className?: string }) {
 }
 
 /**
- * Sidebar teal: logo, menu (ikon + teks), dan ilustrasi mobil di bawah.
- * Di tablet hanya ikon; nama menu muncul sebagai tooltip.
+ * Sidebar teal untuk tablet & desktop. Tablet (768–1279px): ringkas, hanya
+ * ikon dengan tooltip. Desktop (≥ 1280px): ikon + teks + ilustrasi mobil.
+ * Di HP sidebar diganti navigasi bawah (BottomNav).
  */
-export function Sidebar({ items, variant, onNavigate }: SidebarProps) {
+export function Sidebar({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
-  const isRail = variant === "rail";
 
   return (
     <nav aria-label="Menu utama" className="flex min-h-full flex-col text-white">
-      <div className={cx("px-5 pt-6 pb-7", isRail && "md:px-2 lg:px-5")}>
-        <SidebarBrand isRail={isRail} onNavigate={onNavigate} />
+      <div className="px-2 pt-6 pb-7 xl:px-5">
+        <SidebarBrand />
       </div>
 
       <ul className="flex flex-col gap-1 px-3">
         {items.map((item) => {
           const active = isNavActive(item.href, pathname);
           return (
-            <li key={item.href} className={cx(SEPARATED_HREFS.has(item.href) && "mt-3 border-t border-white/15 pt-3")}>
+            <li key={item.href} className={SEPARATED_HREFS.has(item.href) ? "mt-3 border-t border-white/15 pt-3" : undefined}>
               <Link
                 href={item.href}
-                onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
-                title={isRail ? item.label : undefined}
                 aria-label={item.label}
-                className={cx(
-                  "flex h-11 items-center gap-3 rounded-control px-3 text-sm font-medium transition-colors",
-                  isRail && "md:justify-center md:px-0 lg:justify-start lg:px-3",
+                title={item.label}
+                className={[
+                  "flex h-11 items-center justify-center gap-3 rounded-control text-sm font-medium transition-colors xl:justify-start xl:px-3",
                   active ? "bg-teal-strong text-white shadow-md shadow-navy/30" : "text-white/85 hover:bg-white/10 hover:text-white",
-                )}
+                ].join(" ")}
               >
                 <NavIcon name={item.icon} className="size-5 shrink-0" />
-                <span className={cx("min-w-0 truncate", isRail && "md:hidden lg:block")} aria-hidden>
+                <span className="hidden min-w-0 truncate xl:block" aria-hidden>
                   {item.label}
                 </span>
               </Link>
@@ -99,7 +84,7 @@ export function Sidebar({ items, variant, onNavigate }: SidebarProps) {
         })}
       </ul>
 
-      <SidebarShowroom className={isRail ? "hidden lg:[@media(min-height:760px)]:block" : "hidden [@media(min-height:760px)]:block"} />
+      <SidebarShowroom />
     </nav>
   );
 }

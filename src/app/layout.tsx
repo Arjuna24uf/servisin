@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -25,6 +25,16 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "SERVISIN — Kasir & Manajemen Bengkel Mobil",
   description: "Kelola bengkel lebih mudah, cepat, dan terstruktur.",
+};
+
+/**
+ * `viewportFit: "cover"` membuat `env(safe-area-inset-bottom)` bekerja di
+ * iPhone, sehingga navigasi bawah tidak tertutup garis home.
+ */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

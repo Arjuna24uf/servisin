@@ -3,6 +3,7 @@ import "server-only";
 import { addDays, startOfWibDay, toIsoDateWib, wibDayRange } from "@/domain/dates";
 import { bubbleSort, sortBy } from "@/domain/sorting/bubbleSort";
 import { toKanbanColumn, type KanbanColumn } from "@/domain/work-order/status";
+import { summarizeWorkshop } from "@/features/dashboard/metrics";
 import { prisma } from "@/server/db";
 
 /** Ringkasan angka satu hari. */
@@ -12,6 +13,7 @@ export type DaySummary = { revenue: number; transactionCount: number };
 export type CurrentService = {
   id: string;
   code: string;
+  vehicleId: string;
   plateNumber: string;
   vehicle: string;
   job: string;
@@ -39,10 +41,18 @@ export type DashboardData = {
   previous: DaySummary;
   /** Omzet 7 hari terakhir s.d. tanggal terpilih, urut lama → baru. */
   revenueSeries: RevenuePoint[];
-  carsInWorkshop: number;
+  /** Jumlah MOBIL berbeda yang masih di bengkel (kondisi saat ini). */
+  vehiclesInWorkshop: number;
+  /** Jumlah WO Antre + Tunggu ACC + Dikerjakan (kondisi saat ini). */
   activeWorkOrders: number;
-  /** Jumlah WO yang selesai dikerjakan pada tanggal terpilih. */
-  finishedCount: number;
+  /** Jumlah WO Selesai yang belum dibayar (kondisi saat ini). */
+  readyToPayWorkOrders: number;
+  /** Jumlah WO yang berubah menjadi Selesai pada tanggal terpilih. */
+  finishedWorkOrders: number;
+  /**
+   * Jumlah WO per status. Antre–Selesai = kondisi saat ini;
+   * Lunas = WO yang dibayar pada tanggal terpilih.
+   */
   statusCounts: Record<KanbanColumn, number>;
   currentServices: CurrentService[];
   topSpareparts: TopSparepart[];
@@ -72,19 +82,11 @@ async function getDaySummary(date: Date): Promise<DaySummary> {
 }
 
 /**
- * Jumlah WO per kolom kanban. "Lunas" dihitung untuk hari yang dipilih saja,
- * empat kolom lain adalah kondisi saat ini.
+ * Jumlah WO yang DIBAYAR pada hari WIB tersebut (kolom "Lunas").
  */
-async function getStatusCounts(date: Date): Promise<Record<KanbanColumn, number>> {
+async function getPaidWorkOrderCount(date: Date): Promise<number> {
   const { start, end } = wibDayRange(date);
-  const [open, finishedUnpaid, paidOnDay] = await Promise.all([
-    prisma.workOrder.groupBy({ by: ["workStatus"], where: { workStatus: { in: [...OPEN_STATUSES] } }, _count: { _all: true } }),
-    prisma.workOrder.count({ where: { workStatus: "SELESAI", paymentStatus: "BELUM_BAYAR" } }),
-    prisma.transaction.count({ where: { workOrderId: { not: null }, createdAt: { gte: start, lt: end }, payment: { isNot: null } } }),
-  ]);
-  const counts: Record<KanbanColumn, number> = { ANTRE: 0, TUNGGU_ACC: 0, DIKERJAKAN: 0, SELESAI: finishedUnpaid, LUNAS: paidOnDay };
-  for (const row of open) counts[row.workStatus as KanbanColumn] = row._count._all;
-  return counts;
+  return prisma.transaction.count({ where: { workOrderId: { not: null }, createdAt: { gte: start, lt: end }, payment: { isNot: null } } });
 }
 
 /**
@@ -101,6 +103,7 @@ async function getCurrentServices(): Promise<CurrentService[]> {
       complaint: true,
       workStatus: true,
       paymentStatus: true,
+      vehicleId: true,
       vehicle: { select: { plateNumber: true, brand: true, model: true } },
       mechanic: { select: { name: true } },
       items: { where: { type: "JASA" }, select: { name: true } },
@@ -110,6 +113,7 @@ async function getCurrentServices(): Promise<CurrentService[]> {
   return sorted.map((row) => ({
     id: row.id,
     code: row.code,
+    vehicleId: row.vehicleId,
     plateNumber: row.vehicle.plateNumber,
     vehicle: `${row.vehicle.brand} ${row.vehicle.model}`,
     job: row.items.length > 0 ? row.items.map((item) => item.name).join(", ") : row.complaint,
@@ -200,11 +204,11 @@ async function getRevenueSeries(date: Date): Promise<RevenuePoint[]> {
  * Kumpulkan seluruh data Beranda untuk tanggal yang dipilih.
  */
 export async function getDashboardData(date: Date): Promise<DashboardData> {
-  const [setting, selected, previous, statusCounts, currentServices, top, lowStock, totalWorkOrders, revenueSeries, finishedCount] = await Promise.all([
+  const [setting, selected, previous, paidWorkOrders, currentServices, top, lowStock, totalWorkOrders, revenueSeries, finishedCount] = await Promise.all([
     prisma.workshopSetting.findUnique({ where: { id: 1 } }),
     getDaySummary(date),
     getDaySummary(addDays(date, -1)),
-    getStatusCounts(date),
+    getPaidWorkOrderCount(date),
     getCurrentServices(),
     getTopSpareparts(date),
     getLowStock(),
@@ -213,6 +217,8 @@ export async function getDashboardData(date: Date): Promise<DashboardData> {
     getFinishedCount(date),
   ]);
 
+  const snapshot = summarizeWorkshop(currentServices);
+
   return {
     workshopName: setting?.name ?? "Bengkel",
     isDemo: setting?.demoData ?? false,
@@ -220,10 +226,11 @@ export async function getDashboardData(date: Date): Promise<DashboardData> {
     selected,
     previous,
     revenueSeries,
-    carsInWorkshop: currentServices.length,
-    activeWorkOrders: statusCounts.ANTRE + statusCounts.TUNGGU_ACC + statusCounts.DIKERJAKAN,
-    finishedCount,
-    statusCounts,
+    vehiclesInWorkshop: snapshot.vehiclesInWorkshop,
+    activeWorkOrders: snapshot.activeWorkOrders,
+    readyToPayWorkOrders: snapshot.readyToPayWorkOrders,
+    finishedWorkOrders: finishedCount,
+    statusCounts: { ...snapshot.openCounts, LUNAS: paidWorkOrders },
     currentServices,
     topSpareparts: top.items,
     topSparepartsSortStats: top.stats,

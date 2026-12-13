@@ -1,4 +1,4 @@
-import { ArrowDownUp, ChevronRight, TriangleAlert, Trophy } from "lucide-react";
+import { ArrowDownUp, ChevronRight, OctagonAlert, TriangleAlert, Trophy } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AssetImage } from "@/components/AssetImage";
@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { cx } from "@/lib/cx";
 import { TOP_SPAREPART_DAYS, type DashboardData } from "@/server/queries/dashboard";
 import { sparepartAssetId } from "../../inventory/sparepartImage";
+import { stockSeverity } from "../metrics";
 
 /** Jumlah baris yang tampil di Beranda (daftar lengkap ada di modul lain). */
 const VISIBLE_ROWS = 3;
@@ -67,7 +68,7 @@ export function TopSparepartsList({ data }: { data: DashboardData }) {
             <li key={part.id} className="flex items-center gap-3 py-2.5">
               <span className={cx("grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold", RANK_CLASSES[index])}>{index + 1}</span>
               <PartThumb name={part.name} category={part.category} />
-              <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{part.name}</span>
+              <span className="min-w-0 flex-1 text-sm font-medium break-words text-ink">{part.name}</span>
               <span className="tabular shrink-0 text-sm text-muted">
                 <span className="font-semibold text-ink">{part.quantitySold}</span> {part.unit}
               </span>
@@ -84,7 +85,7 @@ export function TopSparepartsList({ data }: { data: DashboardData }) {
 
 /**
  * Sparepart yang stoknya sudah di bawah/sama dengan minimum, paling kritis
- * di atas. Label "Sisa n" selalu berupa teks, bukan warna saja.
+ * di atas. Tingkat bahaya berupa ikon + teks, bukan warna saja.
  */
 export function LowStockList({ items }: { items: DashboardData["lowStock"] }) {
   const rows = items.slice(0, VISIBLE_ROWS);
@@ -96,21 +97,25 @@ export function LowStockList({ items }: { items: DashboardData["lowStock"] }) {
       ) : (
         <ul className="mb-3 divide-y divide-border/70">
           {rows.map((item) => {
-            const critical = item.stock <= item.minStock / 2;
+            const critical = stockSeverity(item.stock, item.minStock) === "kritis";
+            const SeverityIcon = critical ? OctagonAlert : TriangleAlert;
             return (
               <li key={item.id} className="flex items-center gap-3 py-2.5">
                 <PartThumb name={item.name} category={item.category} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium text-ink">{item.name}</span>
-                  <span className="block text-xs text-muted">Minimum {item.minStock} {item.unit}</span>
+                  <span className="block text-sm font-medium break-words text-ink">{item.name}</span>
+                  <span className="tabular block text-xs text-muted">
+                    Stok <strong className="font-semibold text-ink">{item.stock}</strong> · min. {item.minStock} {item.unit}
+                  </span>
                 </span>
                 <span
                   className={cx(
-                    "tabular shrink-0 rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap",
+                    "inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold",
                     critical ? "bg-danger-soft text-danger-strong" : "bg-warning-soft text-warning-strong",
                   )}
                 >
-                  Sisa {item.stock} {item.unit}
+                  <SeverityIcon className="size-3.5" aria-hidden />
+                  {critical ? "Kritis" : "Menipis"}
                 </span>
               </li>
             );
