@@ -1,11 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
   Check,
   CheckCircle2,
+  Copy,
   Download,
   ExternalLink,
   MessageCircle,
@@ -31,6 +33,7 @@ export function TransactionReceiptView({
   logoSrc: string;
 }) {
   const { showToast } = useToast();
+  const [copied, setCopied] = useState(false);
 
   const whatsappUrl = buildWhatsAppReceiptUrl({
     workshopName: receipt.workshop.name,
@@ -62,6 +65,19 @@ export function TransactionReceiptView({
   const handleDownloadPdf = () => {
     showToast("Pilih 'Simpan sebagai PDF' pada dialog cetak untuk mengunduh nota 80mm.", "info");
     window.print();
+  };
+
+  const handleCopyText = async () => {
+    try {
+      const encoded = whatsappUrl.split("?text=")[1] ?? "";
+      const plainText = decodeURIComponent(encoded);
+      await navigator.clipboard.writeText(plainText);
+      setCopied(true);
+      showToast("Ringkasan nota berhasil disalin ke clipboard.", "success");
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      showToast("Gagal menyalin teks nota.", "error");
+    }
   };
 
   return (
@@ -294,6 +310,17 @@ export function TransactionReceiptView({
             icon={<Download className="size-4" aria-hidden />}
           >
             Unduh PDF
+          </Button>
+
+          <Button
+            type="button"
+            variant="secondary"
+            size="lg"
+            className="h-11 w-full justify-center"
+            onClick={handleCopyText}
+            icon={copied ? <Check className="size-4 text-success-strong" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+          >
+            {copied ? "Tersalin!" : "Salin Teks Nota"}
           </Button>
 
           <Link

@@ -87,14 +87,14 @@ export function resolveReportRange(params: {
     params.preset === "semua" ||
     params.preset === "bulan-ini"
       ? params.preset
-      : "bulan-ini";
+      : "14-hari";
 
   if (preset === "7-hari") {
     const start = addDays(todayStart, -6);
     return { preset, start, endExclusive: addDays(todayStart, 1), fromIso: toIsoDateWib(start), toIso: todayIso };
   }
-  if (preset === "14-hari") {
-    const start = addDays(todayStart, -13);
+  if (preset === "bulan-ini") {
+    const start = addDays(todayStart, -29);
     return { preset, start, endExclusive: addDays(todayStart, 1), fromIso: toIsoDateWib(start), toIso: todayIso };
   }
   if (preset === "semua") {
@@ -102,9 +102,9 @@ export function resolveReportRange(params: {
     return { preset, start, endExclusive: addDays(todayStart, 1), fromIso: toIsoDateWib(start), toIso: todayIso };
   }
 
-  // Default: Bulan Ini (30 hari terakhir agar selalu kaya data di periode awal bulan)
-  const start = addDays(todayStart, -29);
-  return { preset: "bulan-ini", start, endExclusive: addDays(todayStart, 1), fromIso: toIsoDateWib(start), toIso: todayIso };
+  // Default: 14 Hari Terakhir agar kurva grafik omzet langsung dinamis penuh kiri-ke-kanan
+  const start = addDays(todayStart, -13);
+  return { preset: "14-hari", start, endExclusive: addDays(todayStart, 1), fromIso: toIsoDateWib(start), toIso: todayIso };
 }
 
 /**

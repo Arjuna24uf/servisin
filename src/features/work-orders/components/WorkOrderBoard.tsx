@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, ClipboardList, Plus, Search, UserRound, Wrench } from "lucide-react";
+import { ArrowRight, CheckCircle2, ClipboardList, Plus, Search, UserRound, Wallet, Wrench } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition, type FormEvent } from "react";
@@ -9,7 +9,7 @@ import { Modal } from "@/components/ui/Modal";
 import { TextField } from "@/components/ui/TextField";
 import { useToast } from "@/components/ui/Toast";
 import { formatRupiah } from "@/domain/money";
-import { STATUS_LABEL, type KanbanColumn } from "@/domain/work-order/status";
+import { STATUS_LABEL, type KanbanColumn, type WorkStatus } from "@/domain/work-order/status";
 import { cx } from "@/lib/cx";
 import { getInitials } from "@/lib/initials";
 import type {
@@ -18,16 +18,22 @@ import type {
   MechanicOption,
   VehicleSelectOption,
 } from "@/server/queries/workOrders";
-import { createWorkOrderAction } from "../actions";
+import { createWorkOrderAction, transitionWorkOrderStatusAction } from "../actions";
 import { validateCreateWorkOrderInput } from "../validation";
 
 /** Gaya warna lembut tiap kolom Kanban mengikuti panel atas-tengah referensi Model A. */
-const COLUMN_STYLE: Record<KanbanColumn, { bg: string; headerBg: string; dot: string; countText: string }> = {
-  ANTRE: { bg: "bg-[#f1f4f5]", headerBg: "bg-[#e7ecee]", dot: "bg-ink/70", countText: "text-ink" },
-  TUNGGU_ACC: { bg: "bg-[#fdf4e7]", headerBg: "bg-[#fae6c8]", dot: "bg-[#e57c16]", countText: "text-orange-strong" },
-  DIKERJAKAN: { bg: "bg-[#ebf5fc]", headerBg: "bg-[#d5ebfa]", dot: "bg-[#2481c2]", countText: "text-info-strong" },
-  SELESAI: { bg: "bg-[#eaf7ef]", headerBg: "bg-[#d2f0de]", dot: "bg-[#1e9053]", countText: "text-success-strong" },
-  LUNAS: { bg: "bg-[#e6f3f3]", headerBg: "bg-[#cce7e7]", dot: "bg-primary", countText: "text-primary" },
+const COLUMN_STYLE: Record<KanbanColumn, { bg: string; headerBg: string; dot: string; countText: string; cardAccent: string }> = {
+  ANTRE: { bg: "bg-[#f1f4f5]", headerBg: "bg-[#e7ecee]", dot: "bg-ink/70", countText: "text-ink", cardAccent: "border-t-ink/40" },
+  TUNGGU_ACC: { bg: "bg-[#fdf4e7]", headerBg: "bg-[#fae6c8]", dot: "bg-[#e57c16]", countText: "text-orange-strong", cardAccent: "border-t-[#ea7d18]" },
+  DIKERJAKAN: { bg: "bg-[#ebf5fc]", headerBg: "bg-[#d5ebfa]", dot: "bg-[#2481c2]", countText: "text-info-strong", cardAccent: "border-t-[#2481c2]" },
+  SELESAI: { bg: "bg-[#eaf7ef]", headerBg: "bg-[#d2f0de]", dot: "bg-[#1e9053]", countText: "text-success-strong", cardAccent: "border-t-[#1e9053]" },
+  LUNAS: { bg: "bg-[#e6f3f3]", headerBg: "bg-[#cce7e7]", dot: "bg-primary", countText: "text-primary", cardAccent: "border-t-primary" },
+};
+
+const QUICK_NEXT_STEP: Partial<Record<KanbanColumn, { label: string; nextStatus: WorkStatus }>> = {
+  ANTRE: { label: "Minta ACC", nextStatus: "TUNGGU_ACC" },
+  TUNGGU_ACC: { label: "ACC & Kerjakan", nextStatus: "DIKERJAKAN" },
+  DIKERJAKAN: { label: "Tandai Selesai", nextStatus: "SELESAI" },
 };
 
 const ACTIVE_COLUMNS: readonly KanbanColumn[] = ["ANTRE", "TUNGGU_ACC", "DIKERJAKAN", "SELESAI"];
@@ -230,44 +236,97 @@ function CreateWorkOrderForm({
 }
 
 /**
- * Satu kartu Work Order pada papan Kanban (klik menuju Detail Work Order).
+ * Satu kartu Work Order pada papan Kanban dengan aksi cepat 1-klik per tahap.
  */
 function WorkOrderCard({ card }: { card: KanbanWorkOrderCard }) {
+  const router = useRouter();
+  const { showToast } = useToast();
+  const [pending, startTransition] = useTransition();
+
+  const accent = COLUMN_STYLE[card.column].cardAccent;
+  const quickAction = QUICK_NEXT_STEP[card.column];
+
+  const handleQuickAdvance = () => {
+    if (!quickAction) return;
+    startTransition(async () => {
+      const result = await transitionWorkOrderStatusAction(card.id, quickAction.nextStatus);
+      if (!result.ok) {
+        showToast(result.message, "error");
+        return;
+      }
+      showToast(result.message, "success");
+      router.refresh();
+    });
+  };
+
   return (
-    <Link
-      href={`/work-order/${card.id}`}
-      className="group block rounded-[12px] border border-border/80 bg-surface p-3.5 shadow-[0_1px_2px_rgb(13_59_64/0.05)] transition-all hover:-translate-y-0.5 hover:border-teal/60 hover:shadow-card"
+    <article
+      className={cx(
+        "group flex flex-col overflow-hidden rounded-[12px] border border-border/80 border-t-[3px] bg-surface shadow-[0_2px_6px_rgb(13_59_64/0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-teal/55 hover:shadow-[var(--shadow-card-hover)]",
+        accent,
+      )}
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[11px] font-semibold text-muted">{card.code}</span>
-        {card.mechanicName ? (
-          <span
-            title={`Mekanik: ${card.mechanicName}`}
-            className="grid size-6 shrink-0 place-items-center rounded-full bg-teal-soft text-[10px] font-bold text-teal-strong"
-          >
-            {getInitials(card.mechanicName)}
-          </span>
-        ) : (
-          <span
-            title="Mekanik belum ditugaskan"
-            className="grid size-6 shrink-0 place-items-center rounded-full border border-dashed border-border-strong text-muted"
-          >
-            <UserRound className="size-3" aria-hidden />
-          </span>
-        )}
-      </div>
+      <Link href={`/work-order/${card.id}`} className="block p-3.5 pb-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-[11px] font-bold text-muted">{card.code}</span>
+          {card.mechanicName ? (
+            <span
+              title={`Mekanik: ${card.mechanicName}`}
+              className="grid size-6 shrink-0 place-items-center rounded-full bg-teal-soft text-[10px] font-bold text-teal-strong ring-1 ring-teal/15"
+            >
+              {getInitials(card.mechanicName)}
+            </span>
+          ) : (
+            <span
+              title="Mekanik belum ditugaskan"
+              className="grid size-6 shrink-0 place-items-center rounded-full border border-dashed border-border-strong text-muted"
+            >
+              <UserRound className="size-3" aria-hidden />
+            </span>
+          )}
+        </div>
 
-      <p className="mt-1.5 font-heading text-[15px] font-extrabold tracking-tight text-ink group-hover:text-teal-strong">
-        {card.plateNumber}
-      </p>
-      <p className="text-xs font-semibold text-ink/85">{card.vehicleName}</p>
-      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{card.summary}</p>
+        <p className="mt-1.5 font-heading text-[15px] font-extrabold tracking-tight text-ink group-hover:text-teal-strong">
+          {card.plateNumber}
+        </p>
+        <p className="text-xs font-semibold text-ink/85">{card.vehicleName}</p>
+        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{card.summary}</p>
 
-      <div className="mt-3 flex items-center justify-between gap-2 border-t border-border/60 pt-2.5 text-xs">
-        <span className="truncate text-muted">{card.customerName}</span>
-        <span className="tabular shrink-0 font-bold text-ink">{formatRupiah(card.estimatedTotal)}</span>
-      </div>
-    </Link>
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-border/60 pt-2.5 text-xs">
+          <span className="truncate text-muted">{card.customerName}</span>
+          <span className="tabular shrink-0 font-bold text-ink">{formatRupiah(card.estimatedTotal)}</span>
+        </div>
+      </Link>
+
+      {quickAction && (
+        <div className="border-t border-border/60 bg-canvas/55 px-3 py-2">
+          <button
+            type="button"
+            disabled={pending}
+            onClick={handleQuickAdvance}
+            className="flex w-full items-center justify-between rounded-[8px] px-2 py-1 text-[11.5px] font-bold text-teal-strong transition-colors hover:bg-teal-soft/80 disabled:opacity-50"
+          >
+            <span>{pending ? "Memproses..." : quickAction.label}</span>
+            <ArrowRight className="size-3.5" aria-hidden />
+          </button>
+        </div>
+      )}
+
+      {card.column === "SELESAI" && (
+        <div className="border-t border-border/60 bg-[#eef9f2] px-3 py-2">
+          <Link
+            href={`/kasir?wo=${card.id}`}
+            className="flex w-full items-center justify-between rounded-[8px] px-2 py-1 text-[11.5px] font-extrabold text-success-strong transition-colors hover:bg-success-soft"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <Wallet className="size-3.5" aria-hidden />
+              Bayar di Kasir
+            </span>
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
+        </div>
+      )}
+    </article>
   );
 }
 

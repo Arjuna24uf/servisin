@@ -218,7 +218,7 @@ export function BubbleSortLabWorkspace({ data }: { data: BubbleSortLabData }) {
           type="button"
           variant="secondary"
           size="sm"
-          className="h-10 self-start sm:self-auto"
+          className="h-10 shrink-0 self-start whitespace-nowrap sm:self-auto"
           onClick={() => setShowCode((v) => !v)}
           icon={<Code2 className="size-4" aria-hidden />}
         >
@@ -363,7 +363,7 @@ export function BubbleSortLabWorkspace({ data }: { data: BubbleSortLabData }) {
             <div
               role="img"
               aria-label={`Visualisasi batang ${data.datasets[datasetKey].title}`}
-              className="grid h-[250px] items-end gap-2.5 pt-6 sm:gap-4"
+              className="grid h-[268px] items-end gap-2.5 pt-9 sm:gap-4"
               style={{ gridTemplateColumns: `repeat(${displayedItems.length}, minmax(0, 1fr))` }}
             >
               {displayedItems.map((item, idx) => {
@@ -377,14 +377,26 @@ export function BubbleSortLabWorkspace({ data }: { data: BubbleSortLabData }) {
 
                 const barColor = isCompared
                   ? currentStep.swapped
-                    ? "bg-cta-orange shadow-[0_6px_16px_-4px_rgb(234_125_24_/_0.5)]"
-                    : "bg-[#e9a23b]"
+                    ? "bg-linear-to-t from-[#d9690c] to-[#f89e3c] shadow-[0_8px_18px_-4px_rgb(234_125_24_/_0.55)] animate-swap-pop"
+                    : "bg-linear-to-t from-[#d98a1c] to-[#f2bd57]"
                   : isLocked
-                    ? "bg-[#0d6e6e]"
-                    : "bg-[#229a8f]";
+                    ? "bg-linear-to-t from-[#095556] to-[#138c84]"
+                    : "bg-linear-to-t from-[#188980] to-[#34b8aa]";
 
                 return (
-                  <div key={item.id} className="flex h-full flex-col items-center justify-end gap-1.5">
+                  <div key={item.id} className="relative flex h-full flex-col items-center justify-end gap-1.5">
+                    {isCompared && idx === currentStep.left && (
+                      <span
+                        className={cx(
+                          "pointer-events-none absolute -top-7 left-1/2 z-10 -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-extrabold whitespace-nowrap shadow-xs",
+                          currentStep.swapped
+                            ? "bg-cta-orange text-white"
+                            : "bg-warning-soft text-warning-strong ring-1 ring-warning/40",
+                        )}
+                      >
+                        {currentStep.swapped ? "Tukar ⇄" : "Tetap ✓"}
+                      </span>
+                    )}
                     <span
                       className={cx(
                         "tabular text-xs font-extrabold sm:text-sm",

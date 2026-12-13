@@ -70,13 +70,19 @@ export function Sidebar({ items }: { items: NavItem[] }) {
                 aria-label={item.label}
                 title={item.label}
                 className={[
-                  "relative flex h-11 items-center justify-center gap-3 rounded-control text-sm font-medium transition-all xl:justify-start xl:px-3.5",
+                  "group relative flex h-11 items-center justify-center gap-3 rounded-control text-sm font-medium transition-all duration-150 xl:justify-start xl:px-3.5",
                   active
-                    ? "bg-[#13857e] font-semibold text-white shadow-[0_4px_12px_rgb(4_28_32/0.38)] ring-1 ring-white/15"
+                    ? "bg-linear-to-r from-[#15938b] to-[#117a76] font-semibold text-white shadow-[0_6px_16px_-3px_rgb(4_28_32/0.48)] ring-1 ring-white/20 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-r-full before:bg-[#ffad4d]"
                     : "text-white/80 hover:bg-white/10 hover:text-white",
                 ].join(" ")}
               >
-                <NavIcon name={item.icon} className="size-5 shrink-0" />
+                <NavIcon
+                  name={item.icon}
+                  className={[
+                    "size-5 shrink-0 transition-transform duration-150",
+                    active ? "scale-105 text-white" : "group-hover:scale-105",
+                  ].join(" ")}
+                />
                 <span className="hidden min-w-0 truncate xl:block" aria-hidden>
                   {item.label}
                 </span>

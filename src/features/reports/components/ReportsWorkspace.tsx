@@ -22,8 +22,8 @@ import { cx } from "@/lib/cx";
 import type { DailyRevenuePoint, ReportPageData, ReportPreset } from "@/server/queries/reports";
 
 const PRESET_OPTIONS: ReadonlyArray<{ value: ReportPreset; label: string }> = [
-  { value: "bulan-ini", label: "30 Hari Terakhir (Bulan Ini)" },
   { value: "14-hari", label: "14 Hari Terakhir" },
+  { value: "bulan-ini", label: "30 Hari Terakhir (Bulan Ini)" },
   { value: "7-hari", label: "7 Hari Terakhir" },
   { value: "semua", label: "90 Hari Terakhir" },
   { value: "kustom", label: "Rentang Kustom" },
@@ -122,13 +122,34 @@ function RevenueAreaChart({ series }: { series: readonly DailyRevenuePoint[] }) 
             />
           </svg>
 
-          {/* Titik aktif */}
-          {activeCoord && (
-            <span
-              className="pointer-events-none absolute size-3 -translate-1/2 rounded-full bg-cta-orange ring-2 ring-surface"
-              style={{ left: `${activeCoord.x}%`, top: `${activeCoord.y}%` }}
-              aria-hidden
-            />
+          {/* Titik aktif + Floating Dark Tooltip Callout persis Model A */}
+          {activeCoord && activePoint && (
+            <>
+              <span
+                className="pointer-events-none absolute top-2 bottom-2 w-px -translate-x-1/2 border-l border-dashed border-teal/55"
+                style={{ left: `${activeCoord.x}%` }}
+                aria-hidden
+              />
+              <span
+                className="pointer-events-none absolute size-3.5 -translate-1/2 rounded-full bg-cta-orange ring-[3px] ring-surface shadow-sm"
+                style={{ left: `${activeCoord.x}%`, top: `${activeCoord.y}%` }}
+                aria-hidden
+              />
+              <div
+                className="pointer-events-none absolute z-10 rounded-[10px] bg-navy px-2.5 py-1.5 text-white shadow-[0_10px_24px_-6px_rgb(13_41_48/0.45)]"
+                style={{
+                  left: `clamp(4px, calc(${activeCoord.x}% - 68px), calc(100% - 144px))`,
+                  top: `clamp(2px, calc(${activeCoord.y}% - 52px), calc(100% - 54px))`,
+                }}
+              >
+                <p className="text-[10px] font-medium whitespace-nowrap text-white/75">
+                  {activePoint.fullDateLabel}
+                </p>
+                <p className="tabular text-xs font-extrabold whitespace-nowrap text-white">
+                  {formatRupiah(activePoint.revenue)}
+                </p>
+              </div>
+            </>
           )}
 
           {/* Area interaktif per hari */}
@@ -267,7 +288,7 @@ export function ReportsWorkspace({ data }: { data: ReportPageData }) {
           type="button"
           variant="primary"
           size="sm"
-          className="h-10 self-start sm:self-auto"
+          className="h-10 shrink-0 self-start whitespace-nowrap sm:self-auto"
           disabled={exporting}
           onClick={handleExportCsv}
           icon={<Download className="size-4" aria-hidden />}
@@ -331,7 +352,7 @@ export function ReportsWorkspace({ data }: { data: ReportPageData }) {
 
       {/* 4 Kartu KPI (Model A) */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Card className="p-4">
+        <Card className="border-t-2 border-t-success/75 p-4 hover:shadow-[var(--shadow-card-hover)]">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="text-xs font-semibold text-muted">Omzet</p>
@@ -361,7 +382,7 @@ export function ReportsWorkspace({ data }: { data: ReportPageData }) {
           )}
         </Card>
 
-        <Card className="p-4">
+        <Card className="border-t-2 border-t-teal/75 p-4 hover:shadow-[var(--shadow-card-hover)]">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="text-xs font-semibold text-muted">Transaksi</p>
@@ -386,7 +407,7 @@ export function ReportsWorkspace({ data }: { data: ReportPageData }) {
           )}
         </Card>
 
-        <Card className="p-4">
+        <Card className="border-t-2 border-t-cta-orange/75 p-4 hover:shadow-[var(--shadow-card-hover)]">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="text-xs font-semibold text-muted">Rata-rata / Transaksi</p>
@@ -401,7 +422,7 @@ export function ReportsWorkspace({ data }: { data: ReportPageData }) {
           <p className="mt-2 text-xs text-muted">Nilai rata-rata per nota lunas</p>
         </Card>
 
-        <Card className="p-4">
+        <Card className="border-t-2 border-t-info/75 p-4 hover:shadow-[var(--shadow-card-hover)]">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="text-xs font-semibold text-muted">Mobil Diservis</p>

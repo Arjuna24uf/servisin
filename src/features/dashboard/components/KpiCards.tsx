@@ -28,7 +28,7 @@ function IconTile({ children, tone = "mint" }: { children: ReactNode; tone?: Ico
   return (
     <span
       className={cx(
-        "grid size-10 shrink-0 place-items-center rounded-[12px] sm:size-11 [&>svg]:size-5",
+        "grid size-10 shrink-0 place-items-center rounded-[12px] ring-1 ring-inset ring-black/[0.04] sm:size-11 [&>svg]:size-5",
         ICON_TONE_CLASSES[tone],
       )}
     >
@@ -105,7 +105,7 @@ function CompactKpiCard({ label, icon, tone = "teal", value, unit, caption, href
     return (
       <Link
         href={href}
-        className="group block h-full rounded-card border border-border/80 bg-surface p-3.5 shadow-card transition-colors hover:border-teal sm:p-4"
+        className="group block h-full rounded-card border border-border/80 bg-surface/95 p-3.5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-teal/60 hover:shadow-[var(--shadow-card-hover)] sm:p-4"
       >
         {content}
       </Link>
@@ -113,23 +113,27 @@ function CompactKpiCard({ label, icon, tone = "teal", value, unit, caption, href
   }
 
   return (
-    <Card as="div" className="h-full p-3.5 sm:p-4">
+    <Card as="div" className="h-full p-3.5 hover:border-teal/35 hover:shadow-[var(--shadow-card-hover)] sm:p-4">
       {content}
     </Card>
   );
 }
 
 /**
- * Kartu Omzet Hari Ini bergaya Model A: informasi omzet & tren di kiri,
- * grafik sparkline 7 hari menyatu rapi di kanan dalam satu kartu proporsional.
+ * Kartu Omzet Hari Ini bergaya Model A: informasi omzet, progres target harian,
+ * & tren di kiri, grafik sparkline 7 hari menyatu rapi di kanan.
  */
 function RevenueHeroCard({ data, isToday }: KpiProps) {
   const points = toSparkPoints(data.revenueSeries);
   const progress = targetProgress(data.selected.revenue, data.dailyRevenueTarget);
   const hasTarget = data.dailyRevenueTarget > 0;
+  const clampedProgress = Math.min(100, Math.max(0, progress));
 
   return (
-    <Card as="div" className="col-span-2 flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 lg:col-span-6 lg:px-5 lg:py-4">
+    <Card
+      as="div"
+      className="col-span-2 flex flex-col justify-between gap-3 bg-linear-to-br from-surface via-surface to-[#eef9f5]/70 p-4 hover:border-teal/40 hover:shadow-[var(--shadow-card-hover)] sm:flex-row sm:items-center sm:gap-4 lg:col-span-6 lg:px-5 lg:py-4"
+    >
       <div className="flex min-w-0 flex-1 items-start gap-3">
         <IconTile tone="mint">
           <Banknote />
@@ -142,11 +146,21 @@ function RevenueHeroCard({ data, isToday }: KpiProps) {
           <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <TrendText trend={compareWithPrevious(data.selected.revenue, data.previous.revenue, isToday ? "kemarin" : "hari sebelumnya")} />
             {hasTarget && (
-              <span className="tabular rounded-full bg-teal-soft px-2 py-0.5 text-[11px] font-semibold text-teal-strong">
+              <span className="tabular rounded-full bg-teal-soft px-2 py-0.5 text-[11px] font-bold text-teal-strong">
                 Target {progress}%
               </span>
             )}
           </div>
+          {hasTarget && (
+            <div className="mt-2 max-w-[230px]" aria-label={`Progres target omzet harian ${progress}%`}>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-teal-soft/90">
+                <div
+                  className="h-full rounded-full bg-linear-to-r from-teal to-[#18a875] transition-all duration-500"
+                  style={{ width: `${clampedProgress}%` }}
+                />
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

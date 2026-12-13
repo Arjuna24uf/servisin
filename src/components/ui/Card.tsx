@@ -7,7 +7,16 @@ type CardProps = { children: ReactNode; className?: string; as?: "section" | "di
  * Kartu putih membulat dengan bayangan lembut (dasar semua panel).
  */
 export function Card({ children, className, as: Tag = "section" }: CardProps) {
-  return <Tag className={cx("rounded-card border border-border/70 bg-surface p-4 shadow-card md:p-5", className)}>{children}</Tag>;
+  return (
+    <Tag
+      className={cx(
+        "rounded-card border border-border/75 bg-surface/95 p-4 shadow-card ring-1 ring-white/80 backdrop-blur-[2px] transition-[border-color,box-shadow] duration-200 md:p-5",
+        className,
+      )}
+    >
+      {children}
+    </Tag>
+  );
 }
 
 type CardHeaderProps = { title: string; icon?: ReactNode; action?: ReactNode; subtitle?: string };
