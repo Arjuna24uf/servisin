@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
-import { ModulePlaceholder } from "@/components/feedback/ModulePlaceholder";
+import { BubbleSortLabWorkspace } from "@/features/bubble-sort-lab/components/BubbleSortLabWorkspace";
 import { rolesForPath } from "@/features/navigation/navItems";
 import { requireRole } from "@/server/auth/dal";
+import { getBubbleSortLabData } from "@/server/queries/bubbleSortLab";
 
 export const metadata: Metadata = { title: "Lab Bubble Sort — SERVISIN" };
 
 /**
- * Halaman Lab Bubble Sort (menyusul di Phase 6). Role dicek di server.
+ * Halaman Lab Bubble Sort (Model A — Phase 6). Admin & Kasir boleh mengakses.
  */
 export default async function BubbleSortLabPage() {
   await requireRole(...rolesForPath("/lab-bubble-sort"));
-  return (
-    <ModulePlaceholder
-      title="Lab Bubble Sort"
-      subtitle="Lihat cara kerja Bubble Sort langkah demi langkah."
-      illustration="report-chart"
-      phase={6}
-      features={["Animasi per langkah", "Penghitung perbandingan & tukar", "Panel kode sumber", "Data bengkel asli"]}
-    />
-  );
+  const data = await getBubbleSortLabData();
+  return <BubbleSortLabWorkspace data={data} />;
 }

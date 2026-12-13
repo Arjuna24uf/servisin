@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
-import { ModulePlaceholder } from "@/components/feedback/ModulePlaceholder";
 import { rolesForPath } from "@/features/navigation/navItems";
+import { SettingsWorkspace } from "@/features/settings/components/SettingsWorkspace";
 import { requireRole } from "@/server/auth/dal";
+import { getSettingsPageData } from "@/server/queries/settings";
 
 export const metadata: Metadata = { title: "Pengaturan — SERVISIN" };
 
 /**
- * Halaman Pengaturan (menyusul di Phase 6). Role dicek di server.
+ * Halaman Pengaturan Bengkel (Phase 6). Role khusus ADMIN dicek di server.
  */
 export default async function SettingsPage() {
   await requireRole(...rolesForPath("/pengaturan"));
-  return (
-    <ModulePlaceholder
-      title="Pengaturan"
-      subtitle="Profil bengkel, akun karyawan, dan tampilan."
-      illustration="toolbox"
-      phase={6}
-      features={["Profil bengkel", "Daftar akun karyawan", "Target omzet harian"]}
-    />
-  );
+  const data = await getSettingsPageData();
+  return <SettingsWorkspace data={data} />;
 }

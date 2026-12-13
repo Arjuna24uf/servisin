@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { ModulePlaceholder } from "@/components/feedback/ModulePlaceholder";
 import { rolesForPath } from "@/features/navigation/navItems";
+import { ReportsWorkspace } from "@/features/reports/components/ReportsWorkspace";
 import { requireRole } from "@/server/auth/dal";
+import { getReportPageData } from "@/server/queries/reports";
 
 export const metadata: Metadata = { title: "Laporan — SERVISIN" };
 
 /**
- * Halaman Laporan (menyusul di Phase 6). Role dicek di server.
+ * Halaman Laporan (Model A — Phase 6). Role khusus ADMIN dicek di server.
  */
-export default async function ReportsPage() {
+export default async function ReportsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ preset?: string; dari?: string; sampai?: string }>;
+}) {
   await requireRole(...rolesForPath("/laporan"));
-  return (
-    <ModulePlaceholder
-      title="Laporan"
-      subtitle="Ringkasan omzet, transaksi, dan performa bengkel."
-      illustration="analytics-illustration"
-      phase={6}
-      features={["Omzet harian & bulanan", "Grafik pendapatan", "Peringkat jasa & sparepart", "Ekspor CSV"]}
-    />
-  );
+  const params = await searchParams;
+  const data = await getReportPageData(params);
+  return <ReportsWorkspace data={data} />;
 }
