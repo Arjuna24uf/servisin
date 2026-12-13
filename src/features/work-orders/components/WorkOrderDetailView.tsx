@@ -477,6 +477,11 @@ export function WorkOrderDetailView({ wo }: { wo: SerializedWorkOrderDetail }) {
               <Wallet className="size-4" aria-hidden /> Lanjut ke Kasir
             </Link>
           )}
+          {wo.transactionId && (
+            <Link href={`/kasir/nota/${wo.transactionId}`} className={buttonClasses("secondary", "sm", "h-10")}>
+              <Wallet className="size-4" aria-hidden /> Lihat Nota
+            </Link>
+          )}
         </div>
       </div>
 

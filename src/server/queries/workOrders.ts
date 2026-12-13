@@ -89,6 +89,7 @@ export type WorkOrderDetailData = {
   approvalNote: string | null;
   cancelReason: string | null;
   estimatedTotal: number;
+  transactionId: string | null;
   notes: string | null;
   vehicle: {
     id: string;
@@ -165,7 +166,7 @@ export async function getWorkOrderBoardData(filters?: { query?: string; mechanic
           },
         },
         items: { select: { type: true, name: true, subtotal: true } },
-        transaction: { select: { total: true } },
+        transaction: { select: { id: true, total: true } },
       },
     }),
     prisma.mechanic.findMany({ where: { isActive: true }, select: { id: true, name: true } }),
@@ -293,7 +294,7 @@ export async function getWorkOrderDetail(workOrderId: string): Promise<WorkOrder
             changedBy: { select: { name: true } },
           },
         },
-        transaction: { select: { total: true } },
+        transaction: { select: { id: true, total: true } },
       },
     }),
     prisma.mechanic.findMany({ where: { isActive: true }, select: { id: true, name: true } }),
@@ -319,6 +320,7 @@ export async function getWorkOrderDetail(workOrderId: string): Promise<WorkOrder
     approvalNote: wo.approvalNote,
     cancelReason: wo.cancelReason,
     estimatedTotal: wo.transaction?.total ?? (itemsTotal > 0 ? itemsTotal : wo.estimatedTotal),
+    transactionId: wo.transaction?.id ?? null,
     notes: wo.notes,
     vehicle: {
       id: wo.vehicle.id,

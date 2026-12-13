@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { ModulePlaceholder } from "@/components/feedback/ModulePlaceholder";
+import { CashierWorkspace } from "@/features/cashier/components/CashierWorkspace";
 import { rolesForPath } from "@/features/navigation/navItems";
 import { requireRole } from "@/server/auth/dal";
+import { getCashierWorkspaceData } from "@/server/queries/cashier";
 
 export const metadata: Metadata = { title: "Kasir / Transaksi — SERVISIN" };
 
 /**
- * Halaman Kasir / Transaksi (menyusul di Phase 5). Role dicek di server.
+ * Halaman Kasir / Transaksi (Model A — Phase 5). Role dicek di server.
  */
-export default async function CashierPage() {
+export default async function CashierPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ wo?: string }>;
+}) {
   await requireRole(...rolesForPath("/kasir"));
-  return (
-    <ModulePlaceholder
-      title="Kasir / Transaksi"
-      subtitle="Proses pembayaran servis atau pembelian sparepart."
-      illustration="cash-register"
-      phase={5}
-      features={["Bayar dari Work Order", "Penjualan sparepart langsung", "Voucher & kembalian", "Nota cetak & WhatsApp"]}
-    />
-  );
+  const params = await searchParams;
+  const data = await getCashierWorkspaceData(params.wo);
+  return <CashierWorkspace data={data} />;
 }

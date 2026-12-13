@@ -134,3 +134,58 @@ body {
     radial-gradient(ellipse 80% 48% at 50% 58%, color-mix(in oklab, var(--color-teal) 48%, transparent) 0%, transparent 100%),
     radial-gradient(ellipse 94% 30% at 50% 100%, rgb(3 22 26 / 0.78) 0%, transparent 100%);
 }
+
+/* Efek tepi bergerigi kertas struk thermal 80mm */
+.receipt-paper {
+  position: relative;
+  background: #ffffff;
+}
+
+.receipt-paper::after {
+  content: "";
+  display: block;
+  height: 10px;
+  width: 100%;
+  background:
+    linear-gradient(-45deg, var(--color-canvas) 5px, transparent 0),
+    linear-gradient(45deg, var(--color-canvas) 5px, transparent 0);
+  background-size: 10px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Mode cetak khusus nota thermal 80mm & Unduh PDF */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .receipt-print-area {
+    width: 72mm !important;
+    max-width: 72mm !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .receipt-paper::after {
+    display: none !important;
+  }
+}
