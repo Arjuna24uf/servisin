@@ -22,9 +22,9 @@
   --color-teal: #128c8c;
   --color-navy: #17313c;
   --color-orange: #f28c28;
-  --color-canvas: #f5f6f4;
+  --color-canvas: #f4f7f6;
   --color-surface: #ffffff;
-  --color-border: #e3e8e8;
+  --color-border: #e1e8e8;
   --color-success: #219653;
   --color-warning: #e9a23b;
   --color-danger: #d94848;
@@ -32,6 +32,8 @@
 
   /* Varian kontras tinggi untuk teks putih / teks berwarna */
   --color-orange-strong: #aa4f09;
+  --color-cta-orange: #ea7d18;
+  --color-cta-orange-hover: #d66d0e;
   --color-teal-strong: #0f7676;
   --color-success-strong: #197842;
   --color-danger-strong: #b83838;
@@ -58,7 +60,7 @@
   /* Bentuk */
   --radius-card: 16px;
   --radius-control: 10px;
-  --shadow-card: 0 1px 2px rgb(23 49 60 / 0.06), 0 4px 16px rgb(23 49 60 / 0.06);
+  --shadow-card: 0 1px 2px rgb(13 59 64 / 0.04), 0 6px 20px -4px rgb(13 59 64 / 0.07);
 }
 
 body {
@@ -117,19 +119,18 @@ body {
   --color-chart-accent: #128c8c;
 }
 
-/* Latar sidebar: teal PRD menurun halus ke teal lebih gelap (sesuai referensi UI) */
+/* Latar sidebar: dark petrol teal otomotif persis referensi Model A */
 .bg-sidebar {
-  background-color: var(--color-primary);
-  background-image: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  background-color: #0a3f45;
+  background-image: linear-gradient(180deg, #0b464d 0%, #09393f 62%, #062b30 100%);
 }
 
 /*
- * Dasar sidebar "showroom": sorot cahaya teal di belakang mobil + lantai
- * yang sedikit lebih gelap, supaya ilustrasi mobil terlihat berpijak.
+ * Dasar sidebar "showroom": sorot cahaya teal halus di belakang mobil + lantai
+ * gelap agar ilustrasi mobil terlihat menyatu seperti referensi Model A.
  */
 .sidebar-showroom {
   background:
-    radial-gradient(ellipse 70% 42% at 50% 56%, color-mix(in oklab, var(--color-teal) 75%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 95% 30% at 50% 100%, color-mix(in oklab, var(--color-navy) 70%, transparent) 0%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, transparent 70%, color-mix(in oklab, var(--color-navy) 35%, transparent) 100%);
+    radial-gradient(ellipse 80% 48% at 50% 58%, color-mix(in oklab, var(--color-teal) 48%, transparent) 0%, transparent 100%),
+    radial-gradient(ellipse 94% 30% at 50% 100%, rgb(3 22 26 / 0.78) 0%, transparent 100%);
 }

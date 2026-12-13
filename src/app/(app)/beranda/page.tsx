@@ -25,24 +25,33 @@ function resolveSelectedDate(param: string | string[] | undefined, now: Date): D
 }
 
 /**
- * Dua tombol besar di bawah Beranda: catat mobil masuk & buka kasir.
+ * Dua tombol utama Beranda persis referensi Model A: "+ Mobil Masuk" (oranye)
+ * & "Buka Kasir" (putih outline teal).
+ * - Desktop/tablet: duduk tepat di bawah kartu Sparepart & Stok (muat 1 layar!).
+ * - HP: naik ke atas KPI agar langsung terlihat & mudah dijangkau ibu jari.
  */
 function MainActions() {
   return (
-    <div className="grid grid-cols-2 gap-4 xl:gap-6">
-      <Link href="/pelanggan" className={buttonClasses("primary", "lg", "h-12 px-3 whitespace-nowrap md:h-14 md:px-5")}>
-        <Plus className="size-5" strokeWidth={2.5} aria-hidden /> Mobil Masuk
+    <div className="order-1 grid grid-cols-2 gap-3 md:order-4 md:gap-4">
+      <Link
+        href="/pelanggan"
+        className={buttonClasses("primary", "lg", "h-11 px-3 text-sm font-bold whitespace-nowrap md:h-[50px] md:px-5 md:text-[15px]")}
+      >
+        <Plus className="size-4.5 md:size-5" strokeWidth={2.6} aria-hidden /> Mobil Masuk
       </Link>
-      <Link href="/kasir" className={buttonClasses("secondary", "lg", "h-12 border-2 px-3 whitespace-nowrap md:h-14 md:px-5")}>
-        <Wallet className="size-5" aria-hidden /> Buka Kasir
+      <Link
+        href="/kasir"
+        className={buttonClasses("secondary", "lg", "h-11 px-3 text-sm font-bold whitespace-nowrap md:h-[50px] md:px-5 md:text-[15px]")}
+      >
+        <Wallet className="size-4.5 md:size-5" aria-hidden /> Buka Kasir
       </Link>
     </div>
   );
 }
 
 /**
- * Halaman Beranda (dashboard), tata letaknya mengikuti referensi UI.
- * Admin melihat omzet; Kasir hanya angka operasional (PRD 1.3).
+ * Halaman Beranda (dashboard), tata letak & proporsinya diselaraskan penuh
+ * dengan referensi UI Model A. Admin melihat omzet; Kasir hanya operasional.
  */
 export default async function DashboardPage({ searchParams }: PageProps<"/beranda">) {
   const user = await requireUser();
@@ -54,16 +63,22 @@ export default async function DashboardPage({ searchParams }: PageProps<"/berand
   const isAdmin = user.role === "ADMIN";
 
   return (
-    <div className="mx-auto flex max-w-[1400px] flex-col gap-4 md:gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div className="mx-auto flex max-w-[1360px] flex-col gap-3.5 md:gap-4 xl:gap-5">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-heading text-2xl font-extrabold tracking-tight text-ink md:text-[28px]">Selamat Datang, {user.name.split(" ")[0]}</h1>
-            {data.isDemo && <span className="rounded-full bg-orange-soft px-2.5 py-0.5 text-xs font-semibold text-orange-strong">Data demo</span>}
+            <h1 className="font-heading text-[22px] leading-tight font-extrabold tracking-tight text-ink sm:text-2xl md:text-[26px]">
+              Selamat Datang, {user.name.split(" ")[0]}
+            </h1>
+            {data.isDemo && (
+              <span className="rounded-full border border-orange/30 bg-orange-soft px-2.5 py-0.5 text-[11px] font-semibold text-orange-strong">
+                Data demo
+              </span>
+            )}
           </div>
-          <p className="mt-1 text-sm text-muted">{isToday ? "Pantau operasional bengkel hari ini." : "Melihat data tanggal sebelumnya."}</p>
+          <p className="mt-0.5 text-sm text-muted">{isToday ? "Pantau operasional bengkel hari ini." : "Melihat data tanggal sebelumnya."}</p>
         </div>
-        <div className="self-start">
+        <div className="self-start sm:self-auto">
           <DateSelector value={toIsoDateWib(selectedDate)} max={toIsoDateWib(now)} label={formatMediumDate(selectedDate)} />
         </div>
       </div>
@@ -98,13 +113,19 @@ export default async function DashboardPage({ searchParams }: PageProps<"/berand
         </Card>
       ) : (
         <>
-          {isAdmin ? <AdminKpis data={data} isToday={isToday} /> : <CashierKpis data={data} isToday={isToday} />}
-          <MainActions />
-          <StatusSummary counts={data.statusCounts} isToday={isToday} />
-          <ActiveServices services={data.currentServices} now={now} />
-          <div className="grid gap-4 md:grid-cols-2 xl:gap-6">
+          <div className="order-2 md:order-1">
+            {isAdmin ? <AdminKpis data={data} isToday={isToday} /> : <CashierKpis data={data} isToday={isToday} />}
+          </div>
+          <div className="order-3 md:order-2">
+            <StatusSummary counts={data.statusCounts} isToday={isToday} />
+          </div>
+          <div className="order-4 grid gap-3.5 md:order-3 md:grid-cols-2 md:gap-4">
             <TopSparepartsList data={data} />
             <LowStockList items={data.lowStock} />
+          </div>
+          <MainActions />
+          <div className="order-5">
+            <ActiveServices services={data.currentServices} now={now} />
           </div>
         </>
       )}

@@ -54,21 +54,21 @@ export function Header({ user }: HeaderProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border/70 bg-canvas/90 px-4 backdrop-blur md:px-6 xl:px-8">
+    <header className="sticky top-0 z-30 border-b border-border/80 bg-surface/95 px-4 shadow-[0_1px_3px_rgb(13_59_64/0.04)] backdrop-blur md:px-6 xl:px-8">
       {/* Lebar maksimal sama dengan konten halaman supaya sejajar di layar lebar. */}
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-2 sm:gap-3">
+      <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-2 sm:gap-3 md:h-16">
         <Link
           href="/beranda"
           aria-label="SERVISIN, ke Beranda"
           className="grid h-11 shrink-0 place-items-center rounded-control md:hidden"
         >
-          <AssetImage id="servisin-mark" alt="" displayWidth={44} priority />
+          <AssetImage id="servisin-mark" alt="" displayWidth={40} priority />
         </Link>
 
         <form
           action="/pelanggan"
           role="search"
-          className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-border bg-surface px-3.5 shadow-sm focus-within:border-teal md:max-w-md xl:max-w-lg"
+          className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-border bg-canvas/85 px-3.5 transition-colors focus-within:border-teal focus-within:bg-surface focus-within:ring-2 focus-within:ring-teal/15 md:h-11 md:max-w-md xl:max-w-lg"
         >
           <Search className="size-4 shrink-0 text-muted" aria-hidden />
           <label htmlFor="cari-global" className="sr-only">
@@ -82,7 +82,7 @@ export function Header({ user }: HeaderProps) {
             placeholder={isNarrow ? "Cari plat / WO..." : "Cari plat, pelanggan, atau WO..."}
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-placeholder focus-visible:outline-none"
           />
-          <kbd className="hidden shrink-0 rounded-[6px] border border-border bg-canvas px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted lg:inline">
+          <kbd className="hidden shrink-0 rounded-[6px] border border-border bg-surface px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted shadow-2xs lg:inline">
             Ctrl + K
           </kbd>
         </form>
@@ -91,11 +91,11 @@ export function Header({ user }: HeaderProps) {
           <button
             type="button"
             onClick={() => showToast("Belum ada notifikasi baru.", "info")}
-            className="grid size-11 place-items-center rounded-full border border-border bg-surface text-ink shadow-sm hover:bg-neutral-soft"
+            className="grid size-11 place-items-center rounded-full border border-border/80 bg-surface text-ink transition-colors hover:border-border-strong hover:bg-canvas"
             aria-label="Notifikasi"
             title="Notifikasi"
           >
-            <Bell className="size-5" aria-hidden />
+            <Bell className="size-[18px]" aria-hidden />
           </button>
           <UserMenu name={user.name} email={user.email} role={user.role} />
         </div>

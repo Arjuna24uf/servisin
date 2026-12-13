@@ -7,8 +7,10 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: "bg-orange-strong text-white hover:bg-orange-strong-hover shadow-sm",
-  secondary: "border border-teal-strong text-teal-strong bg-surface hover:bg-teal-soft",
+  primary:
+    "bg-linear-to-b from-[#f08b26] to-[#df7110] text-white [text-shadow:0_1px_1px_rgb(120_48_0/0.25)] hover:from-[#e67e19] hover:to-[#cf6409] shadow-[0_3px_12px_rgb(234_125_24/0.30),inset_0_1px_0_rgb(255_255_255/0.25)]",
+  secondary:
+    "border-[1.5px] border-teal/75 text-primary bg-surface shadow-[0_1px_3px_rgb(13_59_64/0.06)] hover:border-teal-strong hover:bg-teal-soft/60",
   ghost: "text-ink hover:bg-neutral-soft",
   danger: "bg-danger-strong text-white hover:bg-danger-strong-hover",
 };

@@ -32,14 +32,14 @@ function SidebarBrand() {
  */
 function SidebarShowroom() {
   return (
-    <div className="sidebar-showroom relative mt-auto hidden h-[200px] shrink-0 overflow-hidden xl:[@media(min-height:760px)]:block" aria-hidden>
-      {/* garis tepi lantai */}
-      <span className="absolute inset-x-6 bottom-[45px] h-px bg-linear-to-r from-transparent via-white/30 to-transparent" />
+    <div className="sidebar-showroom relative mt-auto hidden h-[176px] shrink-0 overflow-hidden xl:[@media(min-height:760px)]:block" aria-hidden>
+      {/* garis tepi lantai showroom */}
+      <span className="absolute inset-x-5 bottom-[38px] h-px bg-linear-to-r from-transparent via-white/25 to-transparent" />
       {/* bayangan di bawah mobil: lebar & lembut, lalu inti gelap tepat di bawah ban */}
-      <span className="absolute bottom-[34px] left-1/2 h-6 w-[86%] -translate-x-1/2 rounded-[50%] bg-navy/80 blur-lg" />
-      <span className="absolute bottom-[42px] left-1/2 h-2 w-[70%] -translate-x-1/2 rounded-[50%] bg-navy blur-[3px]" />
-      <div className="absolute inset-x-0 bottom-[24px] flex justify-center">
-        <AssetImage id="vehicle-sedan-silver" alt="" displayWidth={292} className="max-w-none" />
+      <span className="absolute bottom-[28px] left-1/2 h-5 w-[80%] -translate-x-1/2 rounded-[50%] bg-navy/75 blur-lg" />
+      <span className="absolute bottom-[35px] left-1/2 h-2 w-[64%] -translate-x-1/2 rounded-[50%] bg-navy/90 blur-[3px]" />
+      <div className="absolute inset-x-3 bottom-[20px] flex justify-center">
+        <AssetImage id="vehicle-sedan-silver" alt="" displayWidth={232} className="max-w-full" />
       </div>
     </div>
   );
@@ -70,8 +70,10 @@ export function Sidebar({ items }: { items: NavItem[] }) {
                 aria-label={item.label}
                 title={item.label}
                 className={[
-                  "flex h-11 items-center justify-center gap-3 rounded-control text-sm font-medium transition-colors xl:justify-start xl:px-3",
-                  active ? "bg-teal-strong text-white shadow-md shadow-navy/30" : "text-white/85 hover:bg-white/10 hover:text-white",
+                  "relative flex h-11 items-center justify-center gap-3 rounded-control text-sm font-medium transition-all xl:justify-start xl:px-3.5",
+                  active
+                    ? "bg-[#13857e] font-semibold text-white shadow-[0_4px_12px_rgb(4_28_32/0.38)] ring-1 ring-white/15"
+                    : "text-white/80 hover:bg-white/10 hover:text-white",
                 ].join(" ")}
               >
                 <NavIcon name={item.icon} className="size-5 shrink-0" />

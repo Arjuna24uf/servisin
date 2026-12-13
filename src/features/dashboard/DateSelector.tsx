@@ -24,7 +24,12 @@ export function DateSelector({ value, max, label }: DateSelectorProps) {
   };
 
   return (
-    <label className={cx("relative flex h-11 items-center gap-2 rounded-control border border-border bg-surface px-3 text-sm font-medium text-ink shadow-sm", pending && "opacity-60")}>
+    <label
+      className={cx(
+        "relative flex h-11 cursor-pointer items-center gap-2 rounded-control border border-border/90 bg-surface px-3.5 text-sm font-semibold text-ink shadow-2xs transition-colors hover:border-teal/60 hover:bg-teal-soft/20",
+        pending && "opacity-60",
+      )}
+    >
       <CalendarDays className="size-4.5 text-teal-strong" aria-hidden />
       <span className="whitespace-nowrap">{label}</span>
       <span className="sr-only">Pilih tanggal</span>
