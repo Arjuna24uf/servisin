@@ -60,4 +60,10 @@ describe("format durasi & tanggal", () => {
     expect(formatMediumDate(new Date("2026-12-13T03:00:00Z"))).toBe("Minggu, 13 Des 2026");
     expect(formatMediumDate(new Date("2026-12-08T18:30:00Z"))).toBe("Rabu, 09 Des 2026"); // 01.30 WIB
   });
+
+  it("tanggal dengan tahun untuk kolom tabel (mengikuti WIB)", async () => {
+    const { formatDayMonthYear } = await import("./index");
+    expect(formatDayMonthYear(new Date("2026-12-13T03:00:00Z"))).toBe("13 Des 2026");
+    expect(formatDayMonthYear(new Date("2026-12-31T18:00:00Z"))).toBe("1 Jan 2027"); // 01.00 WIB
+  });
 });

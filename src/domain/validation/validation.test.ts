@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ValidasiError } from "../errors";
-import { assertValidField, formatPlateNumber, toPlateKey, validateField, type FieldName } from "./index";
+import { assertValidField, formatPhoneNumber, formatPlateNumber, toPlateKey, validateField, type FieldName } from "./index";
 
 /** [isian, contoh benar, contoh salah] */
 const CASES: [FieldName, string[], string[]][] = [
@@ -62,5 +62,15 @@ describe("plat nomor", () => {
   });
   it("membuat kunci pencarian tanpa spasi", () => {
     expect(toPlateKey("B 1234 KJT")).toBe("B1234KJT");
+  });
+});
+
+describe("no HP", () => {
+  it("dikelompokkan 4 digit untuk tampilan", () => {
+    expect(formatPhoneNumber("081234567890")).toBe("0812-3456-7890");
+    expect(formatPhoneNumber("08123456789")).toBe("0812-3456-789");
+  });
+  it("nilai bukan angka dibiarkan apa adanya", () => {
+    expect(formatPhoneNumber("-")).toBe("-");
   });
 });

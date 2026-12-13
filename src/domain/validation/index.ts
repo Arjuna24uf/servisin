@@ -118,3 +118,12 @@ export function formatPlateNumber(raw: string): string | null {
 export function toPlateKey(raw: string): string {
   return raw.toUpperCase().replace(/\s+/g, "");
 }
+
+/**
+ * No HP untuk tampilan, dikelompokkan 4 digit: "081234567890" → "0812-3456-7890".
+ * Nilai yang bukan angka dikembalikan apa adanya.
+ */
+export function formatPhoneNumber(raw: string): string {
+  if (!/^\d+$/.test(raw)) return raw;
+  return raw.match(/.{1,4}/g)!.join("-");
+}

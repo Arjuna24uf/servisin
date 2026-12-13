@@ -130,6 +130,18 @@ for (const viewport of VIEWPORTS) {
     // Satu foto seukuran layar (seperti yang dilihat pengguna) + satu foto seluruh halaman.
     await page.screenshot({ path: `design/screenshots/beranda-${viewport.name}-layar.png` });
     await page.screenshot({ path: `design/screenshots/beranda-${viewport.name}.png`, fullPage: true });
+
+    // Halaman Pelanggan & Kendaraan, kedua tab.
+    for (const [tab, path] of [
+      ["pelanggan", "/pelanggan"],
+      ["kendaraan", "/pelanggan?tab=kendaraan"],
+    ] as const) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { name: "Pelanggan & Kendaraan" })).toBeVisible();
+      await assertLayoutHealthy(page);
+      await assertNavigationFor(page, viewport);
+      await page.screenshot({ path: `design/screenshots/${tab}-${viewport.name}-layar.png` });
+    }
     await context.close();
   });
 }

@@ -1,0 +1,192 @@
+import "server-only";
+
+import type { Prisma } from "@/generated/prisma/client";
+import { sortBy, type SortOrder, type SortValue } from "@/domain/sorting/bubbleSort";
+import type { CustomerSortKey, ListParams, VehicleSortKey } from "@/features/customers/listParams";
+import { toSearchTerms } from "@/features/customers/search";
+import { paginate, type PageResult } from "@/lib/pagination";
+import { prisma } from "@/server/db";
+
+/** Satu baris tab Pelanggan. */
+export type CustomerRow = {
+  id: string;
+  name: string;
+  phone: string;
+  email: string | null;
+  vehicleCount: number;
+  /** Tanggal WO terakhir (selain yang dibatalkan) dari semua mobilnya. */
+  lastServiceAt: Date | null;
+};
+
+/** Satu baris tab Kendaraan. */
+export type VehicleRow = {
+  id: string;
+  plateNumber: string;
+  brand: string;
+  model: string;
+  year: number;
+  color: string | null;
+  lastOdometer: number;
+  ownerId: string;
+  ownerName: string;
+  ownerPhone: string;
+  lastServiceAt: Date | null;
+};
+
+/** Hasil daftar: satu halaman + jumlah data di kedua tab (untuk label tab). */
+export type ListResult<T> = PageResult<T> & { counts: { customers: number; vehicles: number }; isDemo: boolean };
+
+/** Tanggal pengganti untuk "belum pernah servis" supaya ikut terurut paling lama. */
+const NEVER = new Date(0);
+
+/** WO yang dihitung sebagai kunjungan servis (WO batal tidak dihitung). */
+const LAST_VISIT = {
+  where: { workStatus: { not: "DIBATALKAN" as const } },
+  orderBy: { createdAt: "desc" as const },
+  take: 1,
+  select: { createdAt: true },
+};
+
+/**
+ * Syarat pencarian pelanggan: nama, email, No HP, atau plat mobilnya.
+ */
+function customerWhere(query: string): Prisma.CustomerWhereInput {
+  if (!query) return {};
+  const terms = toSearchTerms(query);
+  const or: Prisma.CustomerWhereInput[] = [
+    { name: { contains: terms.text, mode: "insensitive" } },
+    { email: { contains: terms.text, mode: "insensitive" } },
+    { vehicles: { some: { plateKey: { contains: terms.plateKey } } } },
+  ];
+  for (const phone of terms.phones) or.push({ phone: { contains: phone } });
+  return { OR: or };
+}
+
+/**
+ * Syarat pencarian kendaraan: plat, merek/model, VIN, atau nama/No HP pemilik.
+ */
+function vehicleWhere(query: string): Prisma.VehicleWhereInput {
+  if (!query) return {};
+  const terms = toSearchTerms(query);
+  const or: Prisma.VehicleWhereInput[] = [
+    { plateKey: { contains: terms.plateKey } },
+    { brand: { contains: terms.text, mode: "insensitive" } },
+    { model: { contains: terms.text, mode: "insensitive" } },
+    { vin: { contains: terms.plateKey } },
+    { customer: { name: { contains: terms.text, mode: "insensitive" } } },
+  ];
+  for (const phone of terms.phones) or.push({ customer: { phone: { contains: phone } } });
+  return { OR: or };
+}
+
+/** Nilai pembanding tiap kolom urut di tab Pelanggan. */
+const CUSTOMER_SORT_VALUE: Record<CustomerSortKey, (row: CustomerRow) => SortValue> = {
+  nama: (row) => row.name,
+  mobil: (row) => row.vehicleCount,
+  servis: (row) => row.lastServiceAt ?? NEVER,
+};
+
+/** Nilai pembanding tiap kolom urut di tab Kendaraan. */
+const VEHICLE_SORT_VALUE: Record<VehicleSortKey, (row: VehicleRow) => SortValue> = {
+  plat: (row) => row.plateNumber,
+  kendaraan: (row) => `${row.brand} ${row.model}`,
+  pemilik: (row) => row.ownerName,
+  km: (row) => row.lastOdometer,
+  servis: (row) => row.lastServiceAt ?? NEVER,
+};
+
+/**
+ * Jumlah seluruh pelanggan & kendaraan (tanpa filter) untuk label tab,
+ * dan penanda apakah data yang tampil adalah data demo.
+ */
+async function getListMeta(): Promise<{ counts: { customers: number; vehicles: number }; isDemo: boolean }> {
+  const [customers, vehicles, setting] = await Promise.all([
+    prisma.customer.count(),
+    prisma.vehicle.count(),
+    prisma.workshopSetting.findUnique({ where: { id: 1 }, select: { demoData: true } }),
+  ]);
+  return { counts: { customers, vehicles }, isDemo: setting?.demoData ?? false };
+}
+
+/**
+ * Ambil semua pelanggan yang cocok dengan kata kunci (belum diurutkan).
+ */
+async function findCustomers(query: string): Promise<CustomerRow[]> {
+  const customers = await prisma.customer.findMany({
+    where: customerWhere(query),
+    select: {
+      id: true,
+      name: true,
+      phone: true,
+      email: true,
+      vehicles: { select: { workOrders: LAST_VISIT } },
+    },
+  });
+  return customers.map((customer) => {
+    let lastServiceAt: Date | null = null;
+    for (const vehicle of customer.vehicles) {
+      const visit = vehicle.workOrders[0]?.createdAt;
+      if (visit && (!lastServiceAt || visit > lastServiceAt)) lastServiceAt = visit;
+    }
+    return { id: customer.id, name: customer.name, phone: customer.phone, email: customer.email, vehicleCount: customer.vehicles.length, lastServiceAt };
+  });
+}
+
+/**
+ * Ambil semua kendaraan yang cocok dengan kata kunci (belum diurutkan).
+ */
+async function findVehicles(query: string): Promise<VehicleRow[]> {
+  const vehicles = await prisma.vehicle.findMany({
+    where: vehicleWhere(query),
+    select: {
+      id: true,
+      plateNumber: true,
+      brand: true,
+      model: true,
+      year: true,
+      color: true,
+      lastOdometer: true,
+      customer: { select: { id: true, name: true, phone: true } },
+      workOrders: LAST_VISIT,
+    },
+  });
+  return vehicles.map((vehicle) => ({
+    id: vehicle.id,
+    plateNumber: vehicle.plateNumber,
+    brand: vehicle.brand,
+    model: vehicle.model,
+    year: vehicle.year,
+    color: vehicle.color,
+    lastOdometer: vehicle.lastOdometer,
+    ownerId: vehicle.customer.id,
+    ownerName: vehicle.customer.name,
+    ownerPhone: vehicle.customer.phone,
+    lastServiceAt: vehicle.workOrders[0]?.createdAt ?? null,
+  }));
+}
+
+/**
+ * Urutkan baris dengan bubble sort (ketentuan tugas), lalu potong satu halaman.
+ * Data bengkel kecil (ratusan baris), jadi diurutkan di server aplikasi.
+ */
+function sortAndPaginate<T>(rows: T[], getValue: (row: T) => SortValue, order: SortOrder, page: number): PageResult<T> {
+  return paginate(sortBy(rows, getValue, order), page);
+}
+
+/**
+ * Daftar pelanggan untuk tab Pelanggan.
+ */
+export async function getCustomerList(params: ListParams): Promise<ListResult<CustomerRow>> {
+  const [rows, meta] = await Promise.all([findCustomers(params.query), getListMeta()]);
+  const getValue = CUSTOMER_SORT_VALUE[params.sort as CustomerSortKey];
+  return { ...sortAndPaginate(rows, getValue, params.order, params.page), ...meta };
+}
+
+/**
+ * Daftar kendaraan untuk tab Kendaraan.
+ */
+export async function getVehicleList(params: ListParams): Promise<ListResult<VehicleRow>> {
+  const [rows, meta] = await Promise.all([findVehicles(params.query), getListMeta()]);
+  const getValue = VEHICLE_SORT_VALUE[params.sort as VehicleSortKey];
+  return { ...sortAndPaginate(rows, getValue, params.order, params.page), ...meta };
+}

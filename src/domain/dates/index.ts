@@ -129,3 +129,12 @@ const mediumDateFormatter = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/J
 export function formatMediumDate(date: Date): string {
   return mediumDateFormatter.format(date);
 }
+
+const dayMonthYearFormatter = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric" });
+
+/**
+ * Tanggal dengan tahun tanpa nama hari, mis. "13 Des 2026" (kolom tabel).
+ */
+export function formatDayMonthYear(date: Date): string {
+  return dayMonthYearFormatter.format(date);
+}
