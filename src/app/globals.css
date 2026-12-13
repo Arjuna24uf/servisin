@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/*
+ * SERVISIN — Design tokens "Model A — Modern Automotive".
+ * Sumber: docs/SERVISIN_PRD.md, Part 2.2.
+ *
+ * Warna dasar mengikuti PRD. Varian "-strong" ditambahkan karena beberapa
+ * warna PRD tidak cukup kontras untuk teks putih (WCAG AA butuh 4,5:1):
+ *   putih di atas orange  #F28C28 = 2,45:1  -> pakai orange-strong #B5550A (4,92:1)
+ *   putih di atas teal    #128C8C = 4,07:1  -> pakai teal-strong   #0F7676 (5,42:1)
+ *   putih di atas success #219653 = 3,78:1  -> pakai success-strong #1B7F46 (5,04:1)
+ *   putih di atas danger  #D94848 = 4,22:1  -> pakai danger-strong  #C23B3B (5,27:1)
+ *   putih di atas warning #E9A23B = 2,17:1  -> teks di atas warning memakai navy.
+ * Detail: docs/DESIGN_SYSTEM.md
+ */
+
+@theme {
+  /* Warna utama (PRD) */
+  --color-primary: #0d5960;
+  --color-teal: #128c8c;
+  --color-navy: #17313c;
+  --color-orange: #f28c28;
+  --color-canvas: #f5f6f4;
+  --color-surface: #ffffff;
+  --color-border: #e3e8e8;
+  --color-success: #219653;
+  --color-warning: #e9a23b;
+  --color-danger: #d94848;
+  --color-info: #368ccb;
+
+  /* Varian kontras tinggi untuk teks putih / teks berwarna */
+  --color-orange-strong: #b5550a;
+  --color-teal-strong: #0f7676;
+  --color-success-strong: #1b7f46;
+  --color-danger-strong: #c23b3b;
+  --color-info-strong: #2c78b0;
+
+  /* Teks */
+  --color-ink: #17313c;
+  --color-muted: #5b6b70;
+
+  /* Latar lembut untuk badge status */
+  --color-orange-soft: #fdeedd;
+  --color-teal-soft: #e3f1f1;
+  --color-success-soft: #e4f4ea;
+  --color-warning-soft: #fcf1de;
+  --color-danger-soft: #fbe7e7;
+  --color-info-soft: #e5f0f9;
+  --color-neutral-soft: #eceff0;
+
+  /* Font (diisi next/font di layout.tsx) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Bentuk */
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --shadow-card: 0 1px 2px rgb(23 49 60 / 0.06), 0 4px 16px rgb(23 49 60 / 0.06);
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Angka tabel & nominal sejajar rapi */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

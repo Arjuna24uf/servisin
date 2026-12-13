@@ -1,0 +1,390 @@
+// SERVISIN — skema database (rancangan Phase 0, belum dimigrasi).
+// Penjelasan relasi & aturan bisnis: docs/DATABASE.md
+//
+// Aturan umum (PRD Part 7):
+// - Semua nominal uang = Int dalam Rupiah (tanpa desimal, tanpa float).
+// - Harga di-*snapshot* ke item WO / transaksi, jadi perubahan harga master
+//   tidak mengubah nota lama.
+// - Status pekerjaan (WorkStatus) dan status pembayaran (PaymentStatus) dipisah.
+// - Stok tidak boleh negatif: dijaga di kode (update bersyarat dalam transaksi)
+//   dan CHECK constraint yang ditambahkan di migrasi pertama.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Enum ─────────────────────────────
+
+enum Role {
+  ADMIN
+  KASIR
+}
+
+enum WorkStatus {
+  ANTRE
+  TUNGGU_ACC
+  DIKERJAKAN
+  SELESAI
+  DIBATALKAN
+}
+
+enum PaymentStatus {
+  BELUM_BAYAR
+  LUNAS
+}
+
+enum ApprovalStatus {
+  MENUNGGU
+  DISETUJUI
+  DITOLAK
+}
+
+enum ItemType {
+  JASA
+  SPAREPART
+}
+
+enum PaymentMethod {
+  TUNAI
+  TRANSFER
+  QRIS
+}
+
+enum DiscountType {
+  NOMINAL
+  PERSEN
+}
+
+enum MovementType {
+  MASUK // pembelian / penambahan stok
+  PENYESUAIAN // koreksi stok opname
+  PENJUALAN // transaksi langsung
+  PEMAKAIAN_WO // dipakai di work order
+  RETUR
+}
+
+enum ReminderStatus {
+  AKTIF
+  TERKIRIM
+  SELESAI
+}
+
+// ─────────────────────── Pengguna & bengkel ───────────────────────
+
+/// Akun karyawan. Login ditangani Supabase Auth; `authId` menautkan ke akun itu.
+model User {
+  id        String   @id @default(cuid())
+  authId    String?  @unique
+  name      String
+  email     String   @unique
+  role      Role     @default(KASIR)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  workOrdersCreated WorkOrder[]              @relation("WorkOrderCreatedBy")
+  statusChanges     WorkOrderStatusHistory[]
+  transactions      Transaction[]
+  movements         InventoryMovement[]
+  auditLogs         AuditLog[]
+}
+
+/// Profil bengkel (satu baris).
+model WorkshopSetting {
+  id                 Int      @id @default(1)
+  name               String
+  address            String
+  phone              String
+  logoPath           String?
+  dailyRevenueTarget Int      @default(0)
+  updatedAt          DateTime @updatedAt
+}
+
+// ─────────────────────── Pelanggan & kendaraan ───────────────────────
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String   @unique
+  email     String?
+  address   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  vehicles     Vehicle[]
+  transactions Transaction[]
+
+  @@index([name])
+}
+
+model Vehicle {
+  id           String   @id @default(cuid())
+  /// Plat dalam format tampilan, mis. "B 1234 KJT".
+  plateNumber  String
+  /// Plat ternormalisasi untuk pencarian & keunikan, mis. "B1234KJT".
+  plateKey     String   @unique
+  brand        String
+  model        String
+  year         Int
+  color        String?
+  vin          String?  @unique
+  lastOdometer Int      @default(0)
+  customerId   String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  customer   Customer          @relation(fields: [customerId], references: [id])
+  workOrders WorkOrder[]
+  reminders  ServiceReminder[]
+
+  @@index([customerId])
+}
+
+model Mechanic {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  workOrders WorkOrder[]
+}
+
+// ─────────────────────── Katalog & gudang ───────────────────────
+
+model Sparepart {
+  id            String   @id @default(cuid())
+  /// Format SPR-001
+  code          String   @unique
+  name          String
+  category      String
+  unit          String   @default("pcs")
+  stock         Int      @default(0)
+  minStock      Int      @default(0)
+  purchasePrice Int
+  sellingPrice  Int
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  workOrderItems   WorkOrderItem[]
+  transactionItems TransactionItem[]
+  movements        InventoryMovement[]
+
+  @@index([name])
+}
+
+model Service {
+  id               String   @id @default(cuid())
+  /// Format JSA-001
+  code             String   @unique
+  name             String
+  price            Int
+  estimatedMinutes Int      @default(60)
+  description      String?
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  workOrderItems   WorkOrderItem[]
+  transactionItems TransactionItem[]
+}
+
+/// Setiap perubahan stok wajib punya catatan di sini.
+model InventoryMovement {
+  id          String       @id @default(cuid())
+  sparepartId String
+  type        MovementType
+  /// Positif = stok masuk, negatif = stok keluar.
+  quantity    Int
+  stockAfter  Int
+  /// Referensi dokumen, mis. kode WO atau nomor nota.
+  reference   String?
+  description String?
+  userId      String
+  createdAt   DateTime     @default(now())
+
+  sparepart Sparepart @relation(fields: [sparepartId], references: [id])
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@index([sparepartId, createdAt])
+}
+
+// ─────────────────────────── Work order ───────────────────────────
+
+model WorkOrder {
+  id              String         @id @default(cuid())
+  /// Format WO-20261213-001
+  code            String         @unique
+  vehicleId       String
+  mechanicId      String?
+  createdById     String
+  odometer        Int
+  complaint       String
+  workStatus      WorkStatus     @default(ANTRE)
+  paymentStatus   PaymentStatus  @default(BELUM_BAYAR)
+  approvalStatus  ApprovalStatus @default(MENUNGGU)
+  approvalAt      DateTime?
+  approvalNote    String?
+  cancelReason    String?
+  estimatedTotal  Int            @default(0)
+  estimatedDoneAt DateTime?
+  notes           String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  vehicle       Vehicle                  @relation(fields: [vehicleId], references: [id])
+  mechanic      Mechanic?                @relation(fields: [mechanicId], references: [id])
+  createdBy     User                     @relation("WorkOrderCreatedBy", fields: [createdById], references: [id])
+  items         WorkOrderItem[]
+  statusHistory WorkOrderStatusHistory[]
+  transaction   Transaction?
+
+  @@index([workStatus])
+  @@index([vehicleId])
+}
+
+model WorkOrderItem {
+  id          String   @id @default(cuid())
+  workOrderId String
+  type        ItemType
+  serviceId   String?
+  sparepartId String?
+  /// Snapshot nama & harga saat item ditambahkan.
+  name        String
+  quantity    Int
+  unitPrice   Int
+  subtotal    Int
+
+  workOrder WorkOrder  @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+  service   Service?   @relation(fields: [serviceId], references: [id])
+  sparepart Sparepart? @relation(fields: [sparepartId], references: [id])
+
+  @@index([workOrderId])
+}
+
+model WorkOrderStatusHistory {
+  id          String      @id @default(cuid())
+  workOrderId String
+  fromStatus  WorkStatus?
+  toStatus    WorkStatus
+  note        String?
+  changedById String
+  changedAt   DateTime    @default(now())
+
+  workOrder WorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+  changedBy User      @relation(fields: [changedById], references: [id])
+
+  @@index([workOrderId, changedAt])
+}
+
+// ─────────────────────── Transaksi & pembayaran ───────────────────────
+
+model Voucher {
+  id             String       @id @default(cuid())
+  /// Format ^[A-Z0-9]{4,12}$
+  code           String       @unique
+  discountType   DiscountType
+  /// Rupiah (NOMINAL) atau persen 1–100 (PERSEN).
+  discountValue  Int
+  maxDiscount    Int?
+  minTransaction Int          @default(0)
+  validFrom      DateTime
+  validUntil     DateTime
+  isActive       Boolean      @default(true)
+
+  transactions Transaction[]
+}
+
+/// Nota / invoice. Dari WO (workOrderId terisi) atau transaksi langsung.
+model Transaction {
+  id            String   @id @default(cuid())
+  /// Format INV-20261213-001
+  invoiceNumber String   @unique
+  workOrderId   String?  @unique
+  customerId    String?
+  cashierId     String
+  voucherId     String?
+  subtotal      Int
+  discount      Int      @default(0)
+  total         Int
+  createdAt     DateTime @default(now())
+
+  workOrder WorkOrder?        @relation(fields: [workOrderId], references: [id])
+  customer  Customer?         @relation(fields: [customerId], references: [id])
+  cashier   User              @relation(fields: [cashierId], references: [id])
+  voucher   Voucher?          @relation(fields: [voucherId], references: [id])
+  items     TransactionItem[]
+  payment   Payment?
+
+  @@index([createdAt])
+}
+
+model TransactionItem {
+  id            String   @id @default(cuid())
+  transactionId String
+  type          ItemType
+  serviceId     String?
+  sparepartId   String?
+  name          String
+  quantity      Int
+  unitPrice     Int
+  subtotal      Int
+
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  service     Service?    @relation(fields: [serviceId], references: [id])
+  sparepart   Sparepart?  @relation(fields: [sparepartId], references: [id])
+
+  @@index([transactionId])
+}
+
+/// Satu transaksi = satu pembayaran (unik) -> mencegah bayar dobel.
+model Payment {
+  id             String        @id @default(cuid())
+  transactionId  String        @unique
+  method         PaymentMethod
+  amountReceived Int
+  change         Int           @default(0)
+  /// Untuk Transfer/QRIS: nomor referensi yang dicek manual kasir.
+  reference      String?
+  paidAt         DateTime      @default(now())
+
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+}
+
+// ─────────────────────── Pengingat & audit ───────────────────────
+
+model ServiceReminder {
+  id              String         @id @default(cuid())
+  vehicleId       String
+  /// WO asal rekomendasi; pengingat hanya dibuat dari servis yang tercatat.
+  sourceWorkOrder String?
+  nextOdometer    Int?
+  nextDate        DateTime?
+  status          ReminderStatus @default(AKTIF)
+  createdAt       DateTime       @default(now())
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id])
+
+  @@index([vehicleId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  /// Ringkasan perubahan; jangan simpan password atau data sensitif.
+  detail    Json?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([entity, entityId])
+}

@@ -1,0 +1,59 @@
+# Design System — Model A (Modern Automotive)
+
+Token didefinisikan di `src/app/globals.css` (`@theme` Tailwind v4) sehingga bisa
+dipakai sebagai class, misalnya `bg-primary`, `text-ink`, `border-border`.
+
+## Warna
+
+| Token | Hex | Pakai untuk |
+|---|---|---|
+| `primary` | #0D5960 | sidebar, elemen utama |
+| `teal` | #128C8C | aksen sekunder, state aktif (bukan latar teks putih kecil) |
+| `navy` / `ink` | #17313C | judul & teks utama |
+| `muted` | #5B6B70 | teks sekunder (5,55:1 di putih) |
+| `orange` | #F28C28 | highlight, ikon, garis aksen |
+| `canvas` | #F5F6F4 | latar aplikasi |
+| `surface` | #FFFFFF | kartu, panel |
+| `border` | #E3E8E8 | garis pemisah |
+| `success` / `warning` / `danger` / `info` | PRD | ikon & badge |
+
+### Kontras (dicek dengan rumus WCAG)
+
+| Kombinasi | Rasio | Status |
+|---|---|---|
+| Putih di `primary` | 8,03 | ✅ |
+| Navy di `canvas` | 12,57 | ✅ |
+| Putih di `orange` #F28C28 | 2,45 | ❌ → pakai `orange-strong` #B5550A (4,92) |
+| Navy di `orange` #F28C28 | 5,55 | ✅ alternatif tombol oranye |
+| Putih di `teal` #128C8C | 4,07 | ❌ teks kecil → `teal-strong` #0F7676 (5,42) |
+| Putih di `success` | 3,78 | ❌ → `success-strong` #1B7F46 (5,04) |
+| Putih di `danger` | 4,22 | ❌ → `danger-strong` #C23B3B (5,27) |
+| Putih di `warning` | 2,17 | ❌ → teks navy di atas warning |
+
+## Font
+
+| Peran | Font | Class |
+|---|---|---|
+| Judul | Plus Jakarta Sans 600–800 | `font-heading` |
+| Teks, tabel, form | Inter | `font-sans` (default) |
+| Plat nomor, kode WO/SPR, nominal nota | JetBrains Mono 500/700 | `font-mono` + `.tabular` |
+
+## Bentuk
+
+- Kartu: radius 16px (`rounded-card`), bayangan lembut `shadow-card`.
+- Kontrol (input, tombol): radius 10px (`rounded-control`), tinggi minimal 44px.
+
+## Badge status Work Order
+
+| Status | Latar | Teks/ikon |
+|---|---|---|
+| Antre | `neutral-soft` | `ink` |
+| Tunggu ACC | `orange-soft` | `orange-strong` |
+| Dikerjakan | `info-soft` | `info-strong` |
+| Selesai | `success-soft` | `success-strong` |
+| Lunas | `primary` | putih |
+
+## Ikon
+
+Lucide untuk navigasi, aksi, tabel, dan badge. Ilustrasi 3D dari asset sheet hanya
+untuk empty state, hero login, kategori sparepart, dan metode bayar (lihat `ASSETS.md`).

@@ -1,0 +1,1109 @@
+[
+  {
+    "id": "servisin-logo",
+    "path": "/assets/branding/servisin-logo.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      5,
+      10
+    ],
+    "sourceBoundingBox": {
+      "x": 19,
+      "y": 62,
+      "w": 241,
+      "h": 142
+    },
+    "exportSize": {
+      "w": 289,
+      "h": 190
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Sidebar, login, nota (versi warna)",
+    "recommendedMaxDisplayPx": {
+      "w": 241,
+      "h": 142
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "servisin-logo-light",
+    "path": "/assets/branding/servisin-logo-light.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      5,
+      10
+    ],
+    "sourceBoundingBox": {
+      "x": 19,
+      "y": 62,
+      "w": 241,
+      "h": 142
+    },
+    "exportSize": {
+      "w": 289,
+      "h": 190
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Sidebar gelap",
+    "derivedFrom": "servisin-logo (warna diubah, bentuk sama)",
+    "recommendedMaxDisplayPx": {
+      "w": 241,
+      "h": 142
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "servisin-logo-mono",
+    "path": "/assets/branding/servisin-logo-mono.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      5,
+      10
+    ],
+    "sourceBoundingBox": {
+      "x": 19,
+      "y": 62,
+      "w": 241,
+      "h": 142
+    },
+    "exportSize": {
+      "w": 289,
+      "h": 190
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Nota thermal / cetak",
+    "derivedFrom": "servisin-logo (warna diubah, bentuk sama)",
+    "recommendedMaxDisplayPx": {
+      "w": 241,
+      "h": 142
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "vehicle-sedan-silver",
+    "path": "/assets/vehicles/vehicle-sedan-silver.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      1
+    ],
+    "sourceBoundingBox": {
+      "x": 15,
+      "y": 39,
+      "w": 305,
+      "h": 142
+    },
+    "exportSize": {
+      "w": 365,
+      "h": 202
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Detail kendaraan, dashboard",
+    "recommendedMaxDisplayPx": {
+      "w": 305,
+      "h": 142
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "vehicle-sedan-white",
+    "path": "/assets/vehicles/vehicle-sedan-white.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      66
+    ],
+    "sourceBoundingBox": {
+      "x": 219,
+      "y": 753,
+      "w": 173,
+      "h": 96
+    },
+    "exportSize": {
+      "w": 207,
+      "h": 130
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Detail kendaraan (alternatif)",
+    "recommendedMaxDisplayPx": {
+      "w": 173,
+      "h": 96
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "engine-oil",
+    "path": "/assets/spareparts/engine-oil.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      5
+    ],
+    "sourceBoundingBox": {
+      "x": 851,
+      "y": 11,
+      "w": 141,
+      "h": 167
+    },
+    "exportSize": {
+      "w": 175,
+      "h": 201
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Gudang, kategori oli",
+    "recommendedMaxDisplayPx": {
+      "w": 141,
+      "h": 167
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "car-battery",
+    "path": "/assets/spareparts/car-battery.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      6
+    ],
+    "sourceBoundingBox": {
+      "x": 1019,
+      "y": 43,
+      "w": 160,
+      "h": 137
+    },
+    "exportSize": {
+      "w": 192,
+      "h": 169
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Gudang, kategori aki",
+    "recommendedMaxDisplayPx": {
+      "w": 160,
+      "h": 137
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "oil-filter",
+    "path": "/assets/spareparts/oil-filter.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      7
+    ],
+    "sourceBoundingBox": {
+      "x": 1169,
+      "y": 28,
+      "w": 181,
+      "h": 144
+    },
+    "exportSize": {
+      "w": 217,
+      "h": 180
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Gudang, kategori filter",
+    "recommendedMaxDisplayPx": {
+      "w": 181,
+      "h": 144
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "brake-disc",
+    "path": "/assets/spareparts/brake-disc.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      4
+    ],
+    "sourceBoundingBox": {
+      "x": 686,
+      "y": 13,
+      "w": 161,
+      "h": 164
+    },
+    "exportSize": {
+      "w": 193,
+      "h": 196
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Gudang, kategori rem",
+    "recommendedMaxDisplayPx": {
+      "w": 161,
+      "h": 164
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "car-tire",
+    "path": "/assets/spareparts/car-tire.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      3
+    ],
+    "sourceBoundingBox": {
+      "x": 495,
+      "y": 0,
+      "w": 177,
+      "h": 188
+    },
+    "exportSize": {
+      "w": 215,
+      "h": 226
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Gudang, kategori ban",
+    "recommendedMaxDisplayPx": {
+      "w": 177,
+      "h": 188
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "tire-stack",
+    "path": "/assets/spareparts/tire-stack.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      23
+    ],
+    "sourceBoundingBox": {
+      "x": 1329,
+      "y": 410,
+      "w": 206,
+      "h": 168
+    },
+    "exportSize": {
+      "w": 248,
+      "h": 210
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Gudang (ilustrasi)",
+    "recommendedMaxDisplayPx": {
+      "w": 206,
+      "h": 168
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "spark-plug",
+    "path": "/assets/spareparts/spark-plug.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      40
+    ],
+    "sourceBoundingBox": {
+      "x": 1018,
+      "y": 445,
+      "w": 74,
+      "h": 96
+    },
+    "exportSize": {
+      "w": 94,
+      "h": 116
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Gudang, kategori busi",
+    "recommendedMaxDisplayPx": {
+      "w": 74,
+      "h": 96
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "shock-absorber",
+    "path": "/assets/spareparts/shock-absorber.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      42
+    ],
+    "sourceBoundingBox": {
+      "x": 1184,
+      "y": 434,
+      "w": 75,
+      "h": 106
+    },
+    "exportSize": {
+      "w": 97,
+      "h": 128
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Gudang, kategori kaki-kaki",
+    "recommendedMaxDisplayPx": {
+      "w": 75,
+      "h": 106
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "air-filter",
+    "path": "/assets/spareparts/air-filter.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      44
+    ],
+    "sourceBoundingBox": {
+      "x": 1340,
+      "y": 446,
+      "w": 101,
+      "h": 100
+    },
+    "exportSize": {
+      "w": 121,
+      "h": 120
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Gudang, kategori filter udara",
+    "recommendedMaxDisplayPx": {
+      "w": 101,
+      "h": 100
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "headlight-bulb",
+    "path": "/assets/spareparts/headlight-bulb.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      45
+    ],
+    "sourceBoundingBox": {
+      "x": 1450,
+      "y": 432,
+      "w": 70,
+      "h": 112
+    },
+    "exportSize": {
+      "w": 92,
+      "h": 134
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Gudang, kategori kelistrikan",
+    "recommendedMaxDisplayPx": {
+      "w": 70,
+      "h": 112
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "garage-hero",
+    "path": "/assets/workshop/garage-hero.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      2
+    ],
+    "sourceBoundingBox": {
+      "x": 271,
+      "y": 45,
+      "w": 279,
+      "h": 191
+    },
+    "exportSize": {
+      "w": 335,
+      "h": 247
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Login (hero)",
+    "recommendedMaxDisplayPx": {
+      "w": 279,
+      "h": 191
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "vehicle-on-lift",
+    "path": "/assets/workshop/vehicle-on-lift.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      21
+    ],
+    "sourceBoundingBox": {
+      "x": 1022,
+      "y": 394,
+      "w": 195,
+      "h": 178
+    },
+    "exportSize": {
+      "w": 235,
+      "h": 218
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Work Order (empty state)",
+    "recommendedMaxDisplayPx": {
+      "w": 195,
+      "h": 178
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "car-service-open-hood",
+    "path": "/assets/workshop/car-service-open-hood.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      45
+    ],
+    "sourceBoundingBox": {
+      "x": 0,
+      "y": 845,
+      "w": 288,
+      "h": 165
+    },
+    "exportSize": {
+      "w": 346,
+      "h": 223
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Dashboard (empty state)",
+    "recommendedMaxDisplayPx": {
+      "w": 288,
+      "h": 165
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "workshop-tools",
+    "path": "/assets/workshop/workshop-tools.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      2
+    ],
+    "sourceBoundingBox": {
+      "x": 321,
+      "y": 16,
+      "w": 159,
+      "h": 162
+    },
+    "exportSize": {
+      "w": 191,
+      "h": 194
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Jasa servis",
+    "recommendedMaxDisplayPx": {
+      "w": 159,
+      "h": 162
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "toolbox",
+    "path": "/assets/workshop/toolbox.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      8
+    ],
+    "sourceBoundingBox": {
+      "x": 1167,
+      "y": 70,
+      "w": 179,
+      "h": 162
+    },
+    "exportSize": {
+      "w": 215,
+      "h": 198
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Jasa servis (empty state)",
+    "recommendedMaxDisplayPx": {
+      "w": 179,
+      "h": 162
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "mechanic-staff",
+    "path": "/assets/mechanics/mechanic-staff.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      17
+    ],
+    "sourceBoundingBox": {
+      "x": 19,
+      "y": 369,
+      "w": 178,
+      "h": 241
+    },
+    "exportSize": {
+      "w": 226,
+      "h": 289
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Data mekanik",
+    "recommendedMaxDisplayPx": {
+      "w": 178,
+      "h": 241
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "cashier-staff",
+    "path": "/assets/mechanics/cashier-staff.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      18
+    ],
+    "sourceBoundingBox": {
+      "x": 209,
+      "y": 376,
+      "w": 211,
+      "h": 216
+    },
+    "exportSize": {
+      "w": 255,
+      "h": 260
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Kasir (empty state)",
+    "recommendedMaxDisplayPx": {
+      "w": 211,
+      "h": 216
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "avatar-user",
+    "path": "/assets/mechanics/avatar-user.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      97
+    ],
+    "sourceBoundingBox": {
+      "x": 1329,
+      "y": 905,
+      "w": 99,
+      "h": 105
+    },
+    "exportSize": {
+      "w": 119,
+      "h": 125
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Avatar default",
+    "recommendedMaxDisplayPx": {
+      "w": 99,
+      "h": 105
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "empty-work-orders",
+    "path": "/assets/empty-states/empty-work-orders.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      6
+    ],
+    "sourceBoundingBox": {
+      "x": 567,
+      "y": 60,
+      "w": 254,
+      "h": 178
+    },
+    "exportSize": {
+      "w": 304,
+      "h": 228
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Work Order kosong",
+    "recommendedMaxDisplayPx": {
+      "w": 254,
+      "h": 178
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "empty-customers",
+    "path": "/assets/empty-states/empty-customers.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      19
+    ],
+    "sourceBoundingBox": {
+      "x": 410,
+      "y": 399,
+      "w": 168,
+      "h": 187
+    },
+    "exportSize": {
+      "w": 206,
+      "h": 225
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Pelanggan kosong",
+    "recommendedMaxDisplayPx": {
+      "w": 168,
+      "h": 187
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "empty-inventory",
+    "path": "/assets/empty-states/empty-inventory.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      46
+    ],
+    "sourceBoundingBox": {
+      "x": 281,
+      "y": 843,
+      "w": 268,
+      "h": 169
+    },
+    "exportSize": {
+      "w": 322,
+      "h": 223
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Gudang kosong",
+    "recommendedMaxDisplayPx": {
+      "w": 268,
+      "h": 169
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "empty-reports",
+    "path": "/assets/empty-states/empty-reports.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      85
+    ],
+    "sourceBoundingBox": {
+      "x": 260,
+      "y": 902,
+      "w": 121,
+      "h": 122
+    },
+    "exportSize": {
+      "w": 145,
+      "h": 146
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Laporan kosong",
+    "recommendedMaxDisplayPx": {
+      "w": 121,
+      "h": 122
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "service-reminder",
+    "path": "/assets/empty-states/service-reminder.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      9
+    ],
+    "sourceBoundingBox": {
+      "x": 1357,
+      "y": 62,
+      "w": 163,
+      "h": 159
+    },
+    "exportSize": {
+      "w": 195,
+      "h": 191
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Pengingat servis berikutnya",
+    "recommendedMaxDisplayPx": {
+      "w": 163,
+      "h": 159
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "analytics-illustration",
+    "path": "/assets/reports/analytics-illustration.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      14
+    ],
+    "sourceBoundingBox": {
+      "x": 913,
+      "y": 206,
+      "w": 224,
+      "h": 166
+    },
+    "exportSize": {
+      "w": 268,
+      "h": 210
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Laporan",
+    "recommendedMaxDisplayPx": {
+      "w": 224,
+      "h": 166
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "report-chart",
+    "path": "/assets/reports/report-chart.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      83
+    ],
+    "sourceBoundingBox": {
+      "x": 18,
+      "y": 906,
+      "w": 149,
+      "h": 118
+    },
+    "exportSize": {
+      "w": 179,
+      "h": 148
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Laporan (kartu)",
+    "recommendedMaxDisplayPx": {
+      "w": 149,
+      "h": 118
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "receipt-qr",
+    "path": "/assets/pos/receipt-qr.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      49
+    ],
+    "sourceBoundingBox": {
+      "x": 755,
+      "y": 841,
+      "w": 189,
+      "h": 183
+    },
+    "exportSize": {
+      "w": 227,
+      "h": 221
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Nota berhasil",
+    "recommendedMaxDisplayPx": {
+      "w": 189,
+      "h": 183
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "cash-register",
+    "path": "/assets/pos/cash-register.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      12
+    ],
+    "sourceBoundingBox": {
+      "x": 520,
+      "y": 189,
+      "w": 213,
+      "h": 183
+    },
+    "exportSize": {
+      "w": 255,
+      "h": 225
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Kasir",
+    "recommendedMaxDisplayPx": {
+      "w": 213,
+      "h": 183
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "receipt-printer",
+    "path": "/assets/pos/receipt-printer.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      11
+    ],
+    "sourceBoundingBox": {
+      "x": 346,
+      "y": 191,
+      "w": 185,
+      "h": 179
+    },
+    "exportSize": {
+      "w": 221,
+      "h": 215
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Cetak nota",
+    "recommendedMaxDisplayPx": {
+      "w": 185,
+      "h": 179
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "whatsapp-phone",
+    "path": "/assets/pos/whatsapp-phone.png",
+    "sourceSheet": "design/reference/asset-sheet-02.webp",
+    "sourceObjectIds": [
+      50
+    ],
+    "sourceBoundingBox": {
+      "x": 955,
+      "y": 846,
+      "w": 128,
+      "h": 164
+    },
+    "exportSize": {
+      "w": 160,
+      "h": 196
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Kirim nota WA",
+    "recommendedMaxDisplayPx": {
+      "w": 128,
+      "h": 164
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "pay-cash",
+    "path": "/assets/payments/pay-cash.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      58
+    ],
+    "sourceBoundingBox": {
+      "x": 1005,
+      "y": 605,
+      "w": 100,
+      "h": 85
+    },
+    "exportSize": {
+      "w": 120,
+      "h": 105
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Metode bayar: Tunai",
+    "recommendedMaxDisplayPx": {
+      "w": 100,
+      "h": 85
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "pay-transfer",
+    "path": "/assets/payments/pay-transfer.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      59
+    ],
+    "sourceBoundingBox": {
+      "x": 1108,
+      "y": 603,
+      "w": 115,
+      "h": 91
+    },
+    "exportSize": {
+      "w": 139,
+      "h": 115
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Metode bayar: Transfer",
+    "recommendedMaxDisplayPx": {
+      "w": 115,
+      "h": 91
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "pay-qris",
+    "path": "/assets/payments/pay-qris.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      60
+    ],
+    "sourceBoundingBox": {
+      "x": 1219,
+      "y": 602,
+      "w": 100,
+      "h": 92
+    },
+    "exportSize": {
+      "w": 120,
+      "h": 112
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Metode bayar: QRIS",
+    "recommendedMaxDisplayPx": {
+      "w": 100,
+      "h": 92
+    },
+    "status": "menunggu-inspeksi"
+  },
+  {
+    "id": "pay-wallet",
+    "path": "/assets/payments/pay-wallet.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      62
+    ],
+    "sourceBoundingBox": {
+      "x": 1433,
+      "y": 606,
+      "w": 87,
+      "h": 84
+    },
+    "exportSize": {
+      "w": 105,
+      "h": 102
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Ringkasan pembayaran",
+    "recommendedMaxDisplayPx": {
+      "w": 87,
+      "h": 84
+    },
+    "status": "menunggu-inspeksi"
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "_note": "Pilihan aset dari asset sheet. ids = nomor objek hasil detect_objects.py (ALPHA_MIN=200, JOIN_RADIUS=3). Beberapa id digabung bila satu objek terpecah. Ikon navigasi, ikon aksi, badge status, toast, dan plat nomor TIDAK diekstrak: dibuat dengan Lucide SVG / CSS sesuai PRD 3.4.",
+  "detect": { "alpha_min": 200, "join_radius": 3 },
+  "assets": [
+    { "id": "servisin-logo", "sheet": "asset-sheet-01", "ids": [5, 10], "dir": "branding", "module": "Sidebar, login, nota (versi warna)" },
+
+    { "id": "vehicle-sedan-silver", "sheet": "asset-sheet-02", "ids": [1], "dir": "vehicles", "module": "Detail kendaraan, dashboard" },
+    { "id": "vehicle-sedan-white", "sheet": "asset-sheet-01", "ids": [66], "dir": "vehicles", "module": "Detail kendaraan (alternatif)" },
+
+    { "id": "engine-oil", "sheet": "asset-sheet-02", "ids": [5], "dir": "spareparts", "module": "Gudang, kategori oli" },
+    { "id": "car-battery", "sheet": "asset-sheet-02", "ids": [6], "dir": "spareparts", "module": "Gudang, kategori aki" },
+    { "id": "oil-filter", "sheet": "asset-sheet-02", "ids": [7], "dir": "spareparts", "module": "Gudang, kategori filter" },
+    { "id": "brake-disc", "sheet": "asset-sheet-02", "ids": [4], "dir": "spareparts", "module": "Gudang, kategori rem" },
+    { "id": "car-tire", "sheet": "asset-sheet-02", "ids": [3], "dir": "spareparts", "module": "Gudang, kategori ban" },
+    { "id": "tire-stack", "sheet": "asset-sheet-02", "ids": [23], "dir": "spareparts", "module": "Gudang (ilustrasi)" },
+    { "id": "spark-plug", "sheet": "asset-sheet-01", "ids": [40], "dir": "spareparts", "module": "Gudang, kategori busi" },
+    { "id": "shock-absorber", "sheet": "asset-sheet-01", "ids": [42], "dir": "spareparts", "module": "Gudang, kategori kaki-kaki" },
+    { "id": "air-filter", "sheet": "asset-sheet-01", "ids": [44], "dir": "spareparts", "module": "Gudang, kategori filter udara" },
+    { "id": "headlight-bulb", "sheet": "asset-sheet-01", "ids": [45], "dir": "spareparts", "module": "Gudang, kategori kelistrikan" },
+
+    { "id": "garage-hero", "sheet": "asset-sheet-01", "ids": [2], "dir": "workshop", "module": "Login (hero)" },
+    { "id": "vehicle-on-lift", "sheet": "asset-sheet-02", "ids": [21], "dir": "workshop", "module": "Work Order (empty state)" },
+    { "id": "car-service-open-hood", "sheet": "asset-sheet-02", "ids": [45], "dir": "workshop", "module": "Dashboard (empty state)" },
+    { "id": "workshop-tools", "sheet": "asset-sheet-02", "ids": [2], "dir": "workshop", "module": "Jasa servis" },
+    { "id": "toolbox", "sheet": "asset-sheet-01", "ids": [8], "dir": "workshop", "module": "Jasa servis (empty state)" },
+
+    { "id": "mechanic-staff", "sheet": "asset-sheet-02", "ids": [17], "dir": "mechanics", "module": "Data mekanik" },
+    { "id": "cashier-staff", "sheet": "asset-sheet-02", "ids": [18], "dir": "mechanics", "module": "Kasir (empty state)" },
+    { "id": "avatar-user", "sheet": "asset-sheet-01", "ids": [97], "dir": "mechanics", "module": "Avatar default" },
+
+    { "id": "empty-work-orders", "sheet": "asset-sheet-01", "ids": [6], "dir": "empty-states", "module": "Work Order kosong" },
+    { "id": "empty-customers", "sheet": "asset-sheet-02", "ids": [19], "dir": "empty-states", "module": "Pelanggan kosong" },
+    { "id": "empty-inventory", "sheet": "asset-sheet-02", "ids": [46], "dir": "empty-states", "module": "Gudang kosong" },
+    { "id": "empty-reports", "sheet": "asset-sheet-01", "ids": [85], "dir": "empty-states", "module": "Laporan kosong" },
+    { "id": "service-reminder", "sheet": "asset-sheet-01", "ids": [9], "dir": "empty-states", "module": "Pengingat servis berikutnya" },
+
+    { "id": "analytics-illustration", "sheet": "asset-sheet-02", "ids": [14], "dir": "reports", "module": "Laporan" },
+    { "id": "report-chart", "sheet": "asset-sheet-01", "ids": [83], "dir": "reports", "module": "Laporan (kartu)" },
+
+    { "id": "receipt-qr", "sheet": "asset-sheet-02", "ids": [49], "dir": "pos", "module": "Nota berhasil" },
+    { "id": "cash-register", "sheet": "asset-sheet-02", "ids": [12], "dir": "pos", "module": "Kasir" },
+    { "id": "receipt-printer", "sheet": "asset-sheet-02", "ids": [11], "dir": "pos", "module": "Cetak nota" },
+    { "id": "whatsapp-phone", "sheet": "asset-sheet-02", "ids": [50], "dir": "pos", "module": "Kirim nota WA" },
+
+    { "id": "pay-cash", "sheet": "asset-sheet-01", "ids": [58], "dir": "payments", "module": "Metode bayar: Tunai" },
+    { "id": "pay-transfer", "sheet": "asset-sheet-01", "ids": [59], "dir": "payments", "module": "Metode bayar: Transfer" },
+    { "id": "pay-qris", "sheet": "asset-sheet-01", "ids": [60], "dir": "payments", "module": "Metode bayar: QRIS" },
+    { "id": "pay-wallet", "sheet": "asset-sheet-01", "ids": [62], "dir": "payments", "module": "Ringkasan pembayaran" }
+  ]
+}
