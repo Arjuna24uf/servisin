@@ -2,6 +2,7 @@ import { CalendarClock, CarFront, Mail, Phone } from "lucide-react";
 import { formatPhoneNumber } from "@/domain/validation";
 import type { CustomerRow } from "@/server/queries/customers";
 import type { ListParams } from "../listParams";
+import { EditCustomerButton } from "./CustomerModals";
 import { LastService } from "./LastService";
 import { SortHeader } from "./ListControls";
 
@@ -13,11 +14,12 @@ function CustomerTable({ rows, params }: { rows: CustomerRow[]; params: ListPara
     <div className="-mx-4 hidden md:-mx-5 lg:block">
       <table className="w-full table-fixed text-left text-sm">
         <colgroup>
-          <col className="w-[27%]" />
-          <col className="w-[19%]" />
           <col className="w-[24%]" />
+          <col className="w-[18%]" />
+          <col className="w-[22%]" />
+          <col className="w-[13%]" />
           <col className="w-[14%]" />
-          <col className="w-[16%]" />
+          <col className="w-[9%]" />
         </colgroup>
         <thead>
           <tr className="border-y border-border bg-canvas text-xs text-muted">
@@ -29,7 +31,10 @@ function CustomerTable({ rows, params }: { rows: CustomerRow[]; params: ListPara
               Email
             </th>
             <SortHeader params={params} sortKey="mobil" label="Jumlah Mobil" className="pr-3" />
-            <SortHeader params={params} sortKey="servis" label="Servis Terakhir" className="pr-5" />
+            <SortHeader params={params} sortKey="servis" label="Servis Terakhir" className="pr-3" />
+            <th scope="col" className="py-1 pr-5 text-right font-semibold">
+              Aksi
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -41,8 +46,11 @@ function CustomerTable({ rows, params }: { rows: CustomerRow[]; params: ListPara
               <td className="py-3 pr-3 align-middle text-ink">
                 <span className="font-semibold tabular-nums">{row.vehicleCount}</span> <span className="text-muted">mobil</span>
               </td>
-              <td className="py-3 pr-5 align-middle text-ink">
+              <td className="py-3 pr-3 align-middle text-ink">
                 <LastService date={row.lastServiceAt} />
+              </td>
+              <td className="py-3 pr-5 text-right align-middle">
+                <EditCustomerButton customer={row} />
               </td>
             </tr>
           ))}
@@ -60,20 +68,23 @@ function CustomerCards({ rows }: { rows: CustomerRow[] }) {
     <ul className="grid gap-3 md:grid-cols-2 lg:hidden">
       {rows.map((row) => (
         <li key={row.id} className="flex flex-col gap-3 rounded-control border border-border p-4">
-          <div className="flex flex-col gap-1.5">
-            <p className="font-heading text-base font-bold break-words text-ink">{row.name}</p>
-            <p className="flex items-center gap-2 text-sm text-ink">
-              <Phone className="size-4 shrink-0 text-muted" aria-hidden />
-              <span className="sr-only">No HP</span>
-              {formatPhoneNumber(row.phone)}
-            </p>
-            {row.email && (
-              <p className="flex items-center gap-2 text-sm break-all text-ink">
-                <Mail className="size-4 shrink-0 text-muted" aria-hidden />
-                <span className="sr-only">Email</span>
-                {row.email}
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <p className="font-heading text-base font-bold break-words text-ink">{row.name}</p>
+              <p className="flex items-center gap-2 text-sm text-ink">
+                <Phone className="size-4 shrink-0 text-muted" aria-hidden />
+                <span className="sr-only">No HP</span>
+                {formatPhoneNumber(row.phone)}
               </p>
-            )}
+              {row.email && (
+                <p className="flex items-center gap-2 text-sm break-all text-ink">
+                  <Mail className="size-4 shrink-0 text-muted" aria-hidden />
+                  <span className="sr-only">Email</span>
+                  {row.email}
+                </p>
+              )}
+            </div>
+            <EditCustomerButton customer={row} />
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-border pt-3 text-sm">
             <span className="flex items-center gap-1.5 text-ink">

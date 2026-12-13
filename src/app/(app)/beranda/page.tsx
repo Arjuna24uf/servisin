@@ -34,7 +34,7 @@ function MainActions() {
   return (
     <div className="order-1 grid grid-cols-2 gap-3 md:order-4 md:gap-4">
       <Link
-        href="/pelanggan"
+        href="/pelanggan?aksi=mobil-masuk"
         className={buttonClasses("primary", "lg", "h-11 px-3 text-sm font-bold whitespace-nowrap md:h-[50px] md:px-5 md:text-[15px]")}
       >
         <Plus className="size-4.5 md:size-5" strokeWidth={2.6} aria-hidden /> Mobil Masuk

@@ -2,6 +2,7 @@ import "server-only";
 
 import type { Prisma } from "@/generated/prisma/client";
 import { sortBy, type SortOrder, type SortValue } from "@/domain/sorting/bubbleSort";
+import { toKanbanColumn, type KanbanColumn } from "@/domain/work-order/status";
 import type { CustomerSortKey, ListParams, VehicleSortKey } from "@/features/customers/listParams";
 import { toSearchTerms } from "@/features/customers/search";
 import { paginate, type PageResult } from "@/lib/pagination";
@@ -13,9 +14,54 @@ export type CustomerRow = {
   name: string;
   phone: string;
   email: string | null;
+  address: string | null;
   vehicleCount: number;
   /** Tanggal WO terakhir (selain yang dibatalkan) dari semua mobilnya. */
   lastServiceAt: Date | null;
+};
+
+/** Pilihan pelanggan ringkas untuk form Mobil Masuk. */
+export type CustomerOption = {
+  id: string;
+  name: string;
+  phone: string;
+};
+
+/** Satu item riwayat servis pada halaman Detail Kendaraan. */
+export type VehicleServiceHistoryRow = {
+  id: string;
+  code: string;
+  createdAt: Date;
+  odometer: number;
+  title: string;
+  summary: string;
+  totalAmount: number;
+  column: KanbanColumn | "DIBATALKAN";
+};
+
+/** Data lengkap halaman Detail Kendaraan (Model A). */
+export type VehicleDetail = {
+  id: string;
+  plateNumber: string;
+  brand: string;
+  model: string;
+  year: number;
+  color: string | null;
+  vin: string | null;
+  lastOdometer: number;
+  owner: {
+    id: string;
+    name: string;
+    phone: string;
+    email: string | null;
+    address: string | null;
+    otherVehicles: { id: string; plateNumber: string; brand: string; model: string; year: number }[];
+  };
+  history: VehicleServiceHistoryRow[];
+  activeReminder: {
+    nextOdometer: number | null;
+    nextDate: Date | null;
+  } | null;
 };
 
 /** Satu baris tab Kendaraan. */
@@ -119,6 +165,7 @@ async function findCustomers(query: string): Promise<CustomerRow[]> {
       name: true,
       phone: true,
       email: true,
+      address: true,
       vehicles: { select: { workOrders: LAST_VISIT } },
     },
   });
@@ -128,7 +175,15 @@ async function findCustomers(query: string): Promise<CustomerRow[]> {
       const visit = vehicle.workOrders[0]?.createdAt;
       if (visit && (!lastServiceAt || visit > lastServiceAt)) lastServiceAt = visit;
     }
-    return { id: customer.id, name: customer.name, phone: customer.phone, email: customer.email, vehicleCount: customer.vehicles.length, lastServiceAt };
+    return {
+      id: customer.id,
+      name: customer.name,
+      phone: customer.phone,
+      email: customer.email,
+      address: customer.address,
+      vehicleCount: customer.vehicles.length,
+      lastServiceAt,
+    };
   });
 }
 
@@ -189,4 +244,113 @@ export async function getVehicleList(params: ListParams): Promise<ListResult<Veh
   const [rows, meta] = await Promise.all([findVehicles(params.query), getListMeta()]);
   const getValue = VEHICLE_SORT_VALUE[params.sort as VehicleSortKey];
   return { ...sortAndPaginate(rows, getValue, params.order, params.page), ...meta };
+}
+
+/**
+ * Daftar ringkas seluruh pelanggan (diurutkan dengan bubble sort) untuk dropdown form Mobil Masuk.
+ */
+export async function getCustomerOptions(): Promise<CustomerOption[]> {
+  const rows = await prisma.customer.findMany({
+    select: { id: true, name: true, phone: true },
+  });
+  return sortBy(rows, (row) => row.name, "asc");
+}
+
+/**
+ * Ambil detail lengkap satu kendaraan beserta riwayat servis dan informasi pemiliknya.
+ * Mengembalikan null bila ID kendaraan tidak ditemukan.
+ */
+export async function getVehicleDetail(vehicleId: string): Promise<VehicleDetail | null> {
+  const vehicle = await prisma.vehicle.findUnique({
+    where: { id: vehicleId },
+    select: {
+      id: true,
+      plateNumber: true,
+      brand: true,
+      model: true,
+      year: true,
+      color: true,
+      vin: true,
+      lastOdometer: true,
+      customer: {
+        select: {
+          id: true,
+          name: true,
+          phone: true,
+          email: true,
+          address: true,
+          vehicles: {
+            where: { id: { not: vehicleId } },
+            select: { id: true, plateNumber: true, brand: true, model: true, year: true },
+          },
+        },
+      },
+      workOrders: {
+        select: {
+          id: true,
+          code: true,
+          createdAt: true,
+          odometer: true,
+          complaint: true,
+          workStatus: true,
+          paymentStatus: true,
+          estimatedTotal: true,
+          items: { select: { type: true, name: true, subtotal: true } },
+          transaction: { select: { total: true } },
+        },
+      },
+      reminders: {
+        where: { status: "AKTIF" },
+        orderBy: { createdAt: "desc" },
+        take: 1,
+        select: { nextOdometer: true, nextDate: true },
+      },
+    },
+  });
+
+  if (!vehicle) return null;
+
+  const sortedOrders = sortBy(vehicle.workOrders, (wo) => wo.createdAt, "desc");
+  const history: VehicleServiceHistoryRow[] = sortedOrders.map((wo) => {
+    const services = wo.items.filter((item) => item.type === "JASA").map((item) => item.name);
+    const parts = wo.items.filter((item) => item.type === "SPAREPART").map((item) => item.name);
+    const title = services[0] ?? wo.complaint;
+    const detailItems = [...services.slice(1), ...parts];
+    const summary = detailItems.length > 0 ? detailItems.join(", ") : wo.complaint;
+    const itemsTotal = wo.items.reduce((acc, item) => acc + item.subtotal, 0);
+    const totalAmount = wo.transaction?.total ?? (itemsTotal > 0 ? itemsTotal : wo.estimatedTotal);
+    const column = wo.workStatus === "DIBATALKAN" ? "DIBATALKAN" : (toKanbanColumn(wo.workStatus, wo.paymentStatus) ?? "ANTRE");
+
+    return {
+      id: wo.id,
+      code: wo.code,
+      createdAt: wo.createdAt,
+      odometer: wo.odometer,
+      title,
+      summary,
+      totalAmount,
+      column,
+    };
+  });
+
+  return {
+    id: vehicle.id,
+    plateNumber: vehicle.plateNumber,
+    brand: vehicle.brand,
+    model: vehicle.model,
+    year: vehicle.year,
+    color: vehicle.color,
+    vin: vehicle.vin,
+    lastOdometer: vehicle.lastOdometer,
+    owner: {
+      id: vehicle.customer.id,
+      name: vehicle.customer.name,
+      phone: vehicle.customer.phone,
+      email: vehicle.customer.email,
+      address: vehicle.customer.address,
+      otherVehicles: vehicle.customer.vehicles,
+    },
+    history,
+    activeReminder: vehicle.reminders[0] ?? null,
+  };
 }

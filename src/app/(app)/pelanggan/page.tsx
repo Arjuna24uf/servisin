@@ -5,12 +5,13 @@ import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Pagination } from "@/components/ui/Pagination";
 import { CustomerList } from "@/features/customers/components/CustomerList";
+import { CustomerActionsBar } from "@/features/customers/components/CustomerModals";
 import { ListSearch, ListTabs, ListSortMenu, orderLabel } from "@/features/customers/components/ListControls";
 import { VehicleList } from "@/features/customers/components/VehicleList";
 import { listHref, parseListParams, SORT_LABEL, sortKeysFor, type ListParams } from "@/features/customers/listParams";
 import { rolesForPath } from "@/features/navigation/navItems";
 import { requireRole } from "@/server/auth/dal";
-import { getCustomerList, getVehicleList, type ListResult } from "@/server/queries/customers";
+import { getCustomerList, getCustomerOptions, getVehicleList, type ListResult } from "@/server/queries/customers";
 
 export const metadata: Metadata = { title: "Pelanggan & Kendaraan — SERVISIN" };
 
@@ -63,22 +64,30 @@ function NoResults({ params }: { params: ListParams }) {
  */
 export default async function CustomersPage({ searchParams }: PageProps<"/pelanggan">) {
   await requireRole(...rolesForPath("/pelanggan"));
-  const params = parseListParams(await searchParams);
+  const resolvedSearchParams = await searchParams;
+  const params = parseListParams(resolvedSearchParams);
+  const autoOpenVehicle = resolvedSearchParams.aksi === "mobil-masuk";
   const isCustomerTab = params.tab === "pelanggan";
-  const customers = isCustomerTab ? await getCustomerList(params) : null;
-  const vehicles = isCustomerTab ? null : await getVehicleList(params);
+  const [customers, vehicles, customerOptions] = await Promise.all([
+    isCustomerTab ? getCustomerList(params) : Promise.resolve(null),
+    isCustomerTab ? Promise.resolve(null) : getVehicleList(params),
+    getCustomerOptions(),
+  ]);
   const result: ListResult<unknown> = customers ?? vehicles!;
   const noun = isCustomerTab ? "pelanggan" : "kendaraan";
   const hasAnyData = isCustomerTab ? result.counts.customers > 0 : result.counts.vehicles > 0;
 
   return (
     <div className="mx-auto flex max-w-[1400px] flex-col gap-4 md:gap-6">
-      <div>
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="font-heading text-2xl font-extrabold tracking-tight text-ink md:text-[28px]">Pelanggan & Kendaraan</h1>
-          {result.isDemo && <span className="rounded-full bg-orange-soft px-2.5 py-0.5 text-xs font-semibold text-orange-strong">Data demo</span>}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="font-heading text-2xl font-extrabold tracking-tight text-ink md:text-[28px]">Pelanggan & Kendaraan</h1>
+            {result.isDemo && <span className="rounded-full bg-orange-soft px-2.5 py-0.5 text-xs font-semibold text-orange-strong">Data demo</span>}
+          </div>
+          <p className="mt-1 text-sm text-muted">Kelola data pelanggan dan kendaraan yang servis di bengkel.</p>
         </div>
-        <p className="mt-1 text-sm text-muted">Kelola data pelanggan dan kendaraan yang servis di bengkel.</p>
+        <CustomerActionsBar customers={customerOptions} autoOpenVehicle={autoOpenVehicle} />
       </div>
 
       <Card>
