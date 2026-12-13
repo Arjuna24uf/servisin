@@ -106,8 +106,10 @@ function ServicesTable({ services, now }: { services: CurrentService[]; now: Dat
           {services.map((service) => (
             <tr key={service.id} className="h-[72px] border-b border-border/70 transition-colors last:border-0 hover:bg-teal-soft/25">
               <td className="py-3 pr-3 pl-5 align-middle">
-                <PlateNumber value={service.plateNumber} />
-                <p className="mt-1 font-mono text-[11px] text-muted">{service.code}</p>
+                <Link href={`/work-order/${service.id}`} className="group block">
+                  <PlateNumber value={service.plateNumber} />
+                  <p className="mt-1 font-mono text-[11px] text-muted group-hover:text-teal-strong group-hover:underline">{service.code}</p>
+                </Link>
               </td>
               <td className="py-3 pr-3 align-middle">
                 <p className="font-semibold text-ink">{service.vehicle}</p>
@@ -147,10 +149,10 @@ function ServiceCards({ services, now }: { services: CurrentService[]; now: Date
         >
           <div className="flex flex-col gap-2.5">
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
+              <Link href={`/work-order/${service.id}`} className="group block">
                 <PlateNumber value={service.plateNumber} />
-                <p className="mt-1 font-mono text-[11px] text-muted">{service.code}</p>
-              </div>
+                <p className="mt-1 font-mono text-[11px] text-muted group-hover:text-teal-strong group-hover:underline">{service.code}</p>
+              </Link>
               <StatusBadge status={service.column} />
             </div>
             <div>
