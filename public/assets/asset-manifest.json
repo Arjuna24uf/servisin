@@ -27,7 +27,7 @@
       "w": 241,
       "h": 142
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "servisin-logo-light",
@@ -58,7 +58,7 @@
       "w": 241,
       "h": 142
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "servisin-logo-mono",
@@ -89,7 +89,7 @@
       "w": 241,
       "h": 142
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "vehicle-sedan-silver",
@@ -118,7 +118,7 @@
       "w": 305,
       "h": 142
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "vehicle-sedan-white",
@@ -147,7 +147,7 @@
       "w": 173,
       "h": 96
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "engine-oil",
@@ -176,7 +176,7 @@
       "w": 141,
       "h": 167
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "car-battery",
@@ -205,7 +205,7 @@
       "w": 160,
       "h": 137
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "oil-filter",
@@ -234,7 +234,7 @@
       "w": 181,
       "h": 144
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "brake-disc",
@@ -263,7 +263,7 @@
       "w": 161,
       "h": 164
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "car-tire",
@@ -292,7 +292,7 @@
       "w": 177,
       "h": 188
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "tire-stack",
@@ -321,7 +321,7 @@
       "w": 206,
       "h": 168
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "spark-plug",
@@ -350,7 +350,7 @@
       "w": 74,
       "h": 96
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "shock-absorber",
@@ -379,7 +379,7 @@
       "w": 75,
       "h": 106
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "air-filter",
@@ -408,7 +408,7 @@
       "w": 101,
       "h": 100
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "headlight-bulb",
@@ -437,7 +437,7 @@
       "w": 70,
       "h": 112
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "garage-hero",
@@ -466,7 +466,7 @@
       "w": 279,
       "h": 191
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "vehicle-on-lift",
@@ -495,7 +495,7 @@
       "w": 195,
       "h": 178
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "car-service-open-hood",
@@ -524,7 +524,7 @@
       "w": 288,
       "h": 165
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "workshop-tools",
@@ -553,7 +553,7 @@
       "w": 159,
       "h": 162
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "toolbox",
@@ -582,7 +582,7 @@
       "w": 179,
       "h": 162
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "mechanic-staff",
@@ -611,7 +611,7 @@
       "w": 178,
       "h": 241
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "cashier-staff",
@@ -640,7 +640,7 @@
       "w": 211,
       "h": 216
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "avatar-user",
@@ -669,7 +669,7 @@
       "w": 99,
       "h": 105
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "empty-work-orders",
@@ -698,7 +698,7 @@
       "w": 254,
       "h": 178
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "empty-customers",
@@ -727,7 +727,7 @@
       "w": 168,
       "h": 187
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "empty-inventory",
@@ -756,7 +756,7 @@
       "w": 268,
       "h": 169
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "empty-reports",
@@ -785,7 +785,7 @@
       "w": 121,
       "h": 122
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "service-reminder",
@@ -814,7 +814,7 @@
       "w": 163,
       "h": 159
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "analytics-illustration",
@@ -843,7 +843,7 @@
       "w": 224,
       "h": 166
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "report-chart",
@@ -872,7 +872,7 @@
       "w": 149,
       "h": 118
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "receipt-qr",
@@ -901,7 +901,7 @@
       "w": 189,
       "h": 183
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "cash-register",
@@ -930,7 +930,7 @@
       "w": 213,
       "h": 183
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "receipt-printer",
@@ -959,7 +959,7 @@
       "w": 185,
       "h": 179
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "whatsapp-phone",
@@ -988,7 +988,7 @@
       "w": 128,
       "h": 164
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "pay-cash",
@@ -1017,7 +1017,7 @@
       "w": 100,
       "h": 85
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "pay-transfer",
@@ -1046,7 +1046,7 @@
       "w": 115,
       "h": 91
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "pay-qris",
@@ -1075,7 +1075,7 @@
       "w": 100,
       "h": 92
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   },
   {
     "id": "pay-wallet",
@@ -1104,6 +1104,6 @@
       "w": 87,
       "h": 84
     },
-    "status": "menunggu-inspeksi"
+    "status": "disetujui"
   }
 ]

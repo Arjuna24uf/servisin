@@ -46,3 +46,7 @@ next-env.d.ts
 
 # python venv untuk tools/assets
 .venv-assets/
+
+# hasil Playwright
+/test-results/
+/playwright-report/

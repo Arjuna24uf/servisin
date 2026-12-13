@@ -1,6 +1,8 @@
 {
   "_note": "Pilihan aset dari asset sheet. ids = nomor objek hasil detect_objects.py (ALPHA_MIN=200, JOIN_RADIUS=3). Beberapa id digabung bila satu objek terpecah. Ikon navigasi, ikon aksi, badge status, toast, dan plat nomor TIDAK diekstrak: dibuat dengan Lucide SVG / CSS sesuai PRD 3.4.",
   "detect": { "alpha_min": 200, "join_radius": 3 },
+  "_approvalNote": "defaultStatus berlaku untuk semua aset; aset tertentu bisa diberi \"status\" sendiri. Contact sheet disetujui pemilik proyek pada 2026-12-13.",
+  "defaultStatus": "disetujui",
   "assets": [
     { "id": "servisin-logo", "sheet": "asset-sheet-01", "ids": [5, 10], "dir": "branding", "module": "Sidebar, login, nota (versi warna)" },
 

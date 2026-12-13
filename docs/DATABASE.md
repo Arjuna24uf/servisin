@@ -1,8 +1,14 @@
 # Rancangan Database SERVISIN
 
-Skema lengkap ada di `prisma/schema.prisma` (sudah lolos `prisma validate`,
-**belum dimigrasi**; migrasi pertama dijalankan di Phase 1–2 setelah database
-Supabase/lokal siap).
+Skema lengkap ada di `prisma/schema.prisma`. Migrasi ada di `prisma/migrations/`:
+
+| Migrasi | Isi |
+|---|---|
+| `20261213055717_init` | semua tabel + CHECK constraint (stok ≥ 0, harga ≥ 0, qty > 0, diskon ≤ subtotal) yang ditulis manual di akhir file |
+| `…_demo_flag` | kolom `WorkshopSetting.demoData` (penanda data demo) |
+
+Perintah: `pnpm db:migrate` (terapkan migrasi), `pnpm db:seed` (isi data demo).
+Seed menolak jalan bila database berisi data asli (bukan data demo).
 
 ## Diagram relasi (ERD)
 
@@ -31,8 +37,8 @@ erDiagram
 
 | Tabel | Isi | Catatan penting |
 |---|---|---|
-| User | akun karyawan | `role` ADMIN/KASIR; `authId` ke Supabase Auth; password tidak disimpan di sini |
-| WorkshopSetting | profil bengkel | satu baris (id = 1); target omzet harian |
+| User | akun karyawan | `role` ADMIN/KASIR; `passwordHash` (bcrypt, password asli tidak pernah disimpan); `isActive`; `lastLoginAt` |
+| WorkshopSetting | profil bengkel | satu baris (id = 1); target omzet harian; `demoData` = isi dari seed demo |
 | Customer | pelanggan | `phone` unik |
 | Vehicle | kendaraan | `plateNumber` untuk tampilan, `plateKey` (tanpa spasi, kapital) unik untuk pencarian; `vin` unik |
 | Mechanic | mekanik | tidak perlu akun login |

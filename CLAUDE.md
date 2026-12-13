@@ -27,7 +27,8 @@ portofolio). Spesifikasi utama: `docs/SERVISIN_PRD.md`. Penyesuaian terhadap PRD
 
 - Next.js 16 App Router: baca `node_modules/next/dist/docs/` sebelum memakai API Next.
 - Uang selalu `number` bulat Rupiah (tanpa float), format tampilan `Rp1.250.000`.
-- Cek role di server untuk setiap server action (`requireRole`), bukan hanya menyembunyikan menu.
+- Cek role di server: halaman pakai `requireRole`, server action pakai `authorizeAction` (`src/server/auth/dal.ts`). Menyembunyikan menu saja tidak cukup.
+- Login buatan sendiri (keputusan K12), bukan Supabase Auth. Supabase hanya database.
 - Pembayaran & perubahan stok dalam satu `prisma.$transaction`.
 - Warna & font hanya dari token di `src/app/globals.css` (lihat `docs/DESIGN_SYSTEM.md`).
   Teks putih di atas oranye memakai `orange-strong`, bukan `orange`.
@@ -46,5 +47,10 @@ jalankan `tools/assets/extract_assets.py` (lihat `docs/ASSETS.md`).
 pnpm dev               # server development
 pnpm build             # build produksi
 pnpm lint              # ESLint
+pnpm typecheck         # cek tipe TypeScript
+pnpm test              # unit test (Vitest)
+pnpm test:e2e          # tes browser (Playwright), butuh `pnpm build` + data demo
+pnpm db:migrate        # terapkan migrasi Prisma
+pnpm db:seed           # isi ulang data demo (ditolak bila ada data asli)
 npx prisma validate    # cek skema database
 ```

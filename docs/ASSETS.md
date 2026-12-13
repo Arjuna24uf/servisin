@@ -59,9 +59,13 @@ gambarnya (mis. `vehicle-mpv-silver`, `vehicle-suv`, `brake-pad`) **tidak dibuat
 
 ## Status inspeksi
 
-Semua aset berstatus `menunggu-inspeksi` di manifest. **Belum boleh dipakai di UI**
-sebelum pemilik proyek menyetujui contact sheet. Setelah disetujui, ubah status
-menjadi `disetujui`.
+Contact sheet **disetujui pemilik proyek pada 2026-12-13**. Semua 38 aset kini
+berstatus `disetujui` di manifest dan boleh dipakai di UI.
+
+Status diatur lewat `defaultStatus` di `tools/assets/asset-map.json` (bisa ditimpa
+per aset dengan kolom `status`). Aset yang gagal audit alpha otomatis berstatus
+`ditolak-audit`, apa pun isi `defaultStatus`. Aset baru sebaiknya diberi
+`"status": "menunggu-inspeksi"` sampai dicek.
 
 Pemeriksaan otomatis (semua lolos): alpha ada, tepi gambar 100% transparan,
 tidak ada latar penuh.

@@ -69,3 +69,42 @@ body {
 .tabular {
   font-variant-numeric: tabular-nums;
 }
+
+/* Latar sidebar saat hover / aktif (turunan primary) */
+@theme {
+  --color-primary-deep: #0a4a50;
+  --color-primary-hover: #13707a;
+
+  /* Status hover tombol & detail input */
+  --color-orange-strong-hover: #9c4808;
+  --color-danger-strong-hover: #a83232;
+  --color-warning-strong: #9a6412; /* teks peringatan di atas putih (4,99:1) */
+  --color-border-strong: #c9d3d3;
+  --color-placeholder: #7b8a8f;
+}
+
+/* Fokus keyboard selalu terlihat (aksesibilitas) */
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

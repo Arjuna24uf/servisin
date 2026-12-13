@@ -57,3 +57,17 @@ dipakai sebagai class, misalnya `bg-primary`, `text-ink`, `border-border`.
 
 Lucide untuk navigasi, aksi, tabel, dan badge. Ilustrasi 3D dari asset sheet hanya
 untuk empty state, hero login, kategori sparepart, dan metode bayar (lihat `ASSETS.md`).
+
+## Token tambahan (Phase 1)
+
+| Token | Nilai | Dipakai untuk |
+|---|---|---|
+| `primary-hover` | #13707A | hover menu sidebar |
+| `orange-strong-hover` | #9C4808 | hover tombol utama (putih di atasnya 6,28:1) |
+| `danger-strong-hover` | #A83232 | hover tombol bahaya |
+| `warning-strong` | #9A6412 | ikon/teks peringatan di atas putih (4,99:1) |
+| `border-strong` | #C9D3D3 | garis input saat hover |
+| `placeholder` | #7B8A8F | teks placeholder input (3,57:1; placeholder bukan isi) |
+
+Teks menu sidebar memakai putih 85% di atas `primary` (±6,3:1); subjudul logo
+putih 75%.

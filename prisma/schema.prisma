@@ -1,4 +1,4 @@
-// SERVISIN — skema database (rancangan Phase 0, belum dimigrasi).
+// SERVISIN — skema database. Migrasi ada di prisma/migrations.
 // Penjelasan relasi & aturan bisnis: docs/DATABASE.md
 //
 // Aturan umum (PRD Part 7):
@@ -76,16 +76,18 @@ enum ReminderStatus {
 
 // ─────────────────────── Pengguna & bengkel ───────────────────────
 
-/// Akun karyawan. Login ditangani Supabase Auth; `authId` menautkan ke akun itu.
+/// Akun karyawan. Login ditangani aplikasi sendiri (lihat keputusan K12).
 model User {
-  id        String   @id @default(cuid())
-  authId    String?  @unique
-  name      String
-  email     String   @unique
-  role      Role     @default(KASIR)
-  isActive  Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  /// Hash bcrypt. Password asli tidak pernah disimpan (PRD 4.1).
+  passwordHash String
+  role         Role      @default(KASIR)
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 
   workOrdersCreated WorkOrder[]              @relation("WorkOrderCreatedBy")
   statusChanges     WorkOrderStatusHistory[]
@@ -102,6 +104,8 @@ model WorkshopSetting {
   phone              String
   logoPath           String?
   dailyRevenueTarget Int      @default(0)
+  /// true bila isi database berasal dari seed demo (UI menampilkan label "Data demo").
+  demoData           Boolean  @default(false)
   updatedAt          DateTime @updatedAt
 }
 

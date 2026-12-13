@@ -129,6 +129,13 @@ def logo_variants(logo: Image.Image) -> dict[str, Image.Image]:
     }
 
 
+def asset_status(asset: dict, config: dict, check: dict) -> str:
+    """Status inspeksi aset. Aset yang gagal audit alpha tidak pernah 'disetujui'."""
+    if not (check["hasAlpha"] and check["transparentBorder"]):
+        return "ditolak-audit"
+    return asset.get("status", config.get("defaultStatus", "menunggu-inspeksi"))
+
+
 def main() -> None:
     config = json.loads(MAP_FILE.read_text())
     params = config["detect"]
@@ -145,6 +152,7 @@ def main() -> None:
         (OUT_DIR / asset["dir"]).mkdir(parents=True, exist_ok=True)
         img.save(OUT_DIR / rel, optimize=True)
         check = audit(img)
+        status = asset_status(asset, config, check)
         manifest.append({
             "id": asset["id"],
             "path": f"/assets/{rel.as_posix()}",
@@ -156,7 +164,7 @@ def main() -> None:
             "module": asset["module"],
             # Resolusi sumber kecil: di atas ukuran ini gambar mulai buram.
             "recommendedMaxDisplayPx": {"w": box["w"], "h": box["h"]},
-            "status": "menunggu-inspeksi",
+            "status": status,
         })
         previews.append((asset["id"], img))
         if asset["id"] == "servisin-logo":
@@ -174,7 +182,7 @@ def main() -> None:
                     "module": "Sidebar gelap" if vid.endswith("light") else "Nota thermal / cetak",
                     "derivedFrom": "servisin-logo (warna diubah, bentuk sama)",
                     "recommendedMaxDisplayPx": {"w": box["w"], "h": box["h"]},
-                    "status": "menunggu-inspeksi",
+                    "status": status,
                 })
                 previews.append((vid, vimg))
         flag = "OK" if check["hasAlpha"] and check["transparentBorder"] else "PERIKSA"

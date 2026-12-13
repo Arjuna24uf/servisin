@@ -12,7 +12,7 @@ keputusan yang menyesuaikan `docs/SERVISIN_PRD.md`.
 | UI | React, Tailwind CSS, ikon Lucide, grafik Recharts | React 19.3, Tailwind 4.3 |
 | Database | PostgreSQL (Supabase untuk online, Postgres lokal untuk development) | 16 |
 | Akses database | Prisma ORM + driver adapter `@prisma/adapter-pg` | 7.10.1 (stabil) |
-| Login | Supabase Auth; role disimpan di tabel `User` dan dicek di server | — |
+| Login | Buatan sendiri: password di-hash bcrypt, sesi = cookie httpOnly berisi JWT bertanda tangan (`jose`), role dicek di server (lihat K12) | — |
 | Tes | Vitest (unit), Playwright (browser) | dipasang di Phase 1 |
 | Deploy | Vercel (dari GitHub `Arjuna24uf/servisin`) | — |
 
@@ -84,3 +84,5 @@ servisin/
 | K8 | Logo asli saja | Ditambah varian **putih** (sidebar teal) & **hitam** (printer thermal) | Tulisan logo asli tidak terbaca di latar gelap. Bentuk logo tidak diubah. |
 | K9 | Semua fitur PRD | Dibagi **Versi Tugas** (deadline minggu ini) dan **Versi Lanjutan** | Lihat `docs/ACCEPTANCE.md`. |
 | K10 | Sapaan dengan emoji di kolase UI | Tanpa emoji | PRD 14.10 melarang emoji sebagai ikon. |
+| K11 | Scaffold Next 16 menyalakan `cacheComponents` | Dimatikan | Dengan fitur itu, setiap pembacaan cookie/database wajib dibungkus `<Suspense>` atau build gagal. Hampir semua halaman SERVISIN membaca sesi & data per pengguna, jadi fitur ini menambah kerumitan tanpa manfaat berarti untuk tugas ini. Bisa dinyalakan lagi nanti. |
+| K12 | Rencana awal: Supabase Auth | Login buatan sendiri (bcrypt + cookie JWT `jose`); Supabase hanya dipakai sebagai database PostgreSQL | (1) Container pengembangan tidak bisa menghubungi supabase.com, jadi Supabase Auth tidak bisa dites di sini; (2) PRD 4.1 meminta validasi regex password & pesan login umum yang lebih mudah dikontrol sendiri; (3) alurnya lebih mudah dijelaskan saat presentasi. Keamanan: hash bcrypt cost 12, cookie httpOnly + SameSite=Lax + Secure di produksi, role & status aktif dibaca dari database di setiap permintaan, proxy menolak cookie palsu. |
