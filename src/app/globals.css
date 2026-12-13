@@ -6,11 +6,13 @@
  *
  * Warna dasar mengikuti PRD. Varian "-strong" ditambahkan karena beberapa
  * warna PRD tidak cukup kontras untuk teks putih (WCAG AA butuh 4,5:1):
- *   putih di atas orange  #F28C28 = 2,45:1  -> pakai orange-strong #B5550A (4,92:1)
+ *   putih di atas orange  #F28C28 = 2,45:1  -> pakai orange-strong #AA4F09 (5,48:1)
  *   putih di atas teal    #128C8C = 4,07:1  -> pakai teal-strong   #0F7676 (5,42:1)
- *   putih di atas success #219653 = 3,78:1  -> pakai success-strong #1B7F46 (5,04:1)
- *   putih di atas danger  #D94848 = 4,22:1  -> pakai danger-strong  #C23B3B (5,27:1)
+ *   putih di atas success #219653 = 3,78:1  -> pakai success-strong #197842 (5,52:1)
+ *   putih di atas danger  #D94848 = 4,22:1  -> pakai danger-strong  #B83838 (5,74:1)
  *   putih di atas warning #E9A23B = 2,17:1  -> teks di atas warning memakai navy.
+ * Semua varian -strong juga >= 4,8:1 sebagai teks kecil di atas latar -soft
+ * pasangannya (badge, label "Sisa n").
  * Detail: docs/DESIGN_SYSTEM.md
  */
 
@@ -29,11 +31,11 @@
   --color-info: #368ccb;
 
   /* Varian kontras tinggi untuk teks putih / teks berwarna */
-  --color-orange-strong: #b5550a;
+  --color-orange-strong: #aa4f09;
   --color-teal-strong: #0f7676;
-  --color-success-strong: #1b7f46;
-  --color-danger-strong: #c23b3b;
-  --color-info-strong: #2c78b0;
+  --color-success-strong: #197842;
+  --color-danger-strong: #b83838;
+  --color-info-strong: #276b9e;
 
   /* Teks */
   --color-ink: #17313c;
@@ -78,7 +80,7 @@ body {
   /* Status hover tombol & detail input */
   --color-orange-strong-hover: #9c4808;
   --color-danger-strong-hover: #a83232;
-  --color-warning-strong: #9a6412; /* teks peringatan di atas putih (4,99:1) */
+  --color-warning-strong: #925f11; /* teks peringatan di atas putih (5,43:1) / warning-soft (4,86:1) */
   --color-border-strong: #c9d3d3;
   --color-placeholder: #7b8a8f;
 }
@@ -107,4 +109,27 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Grafik: hari-hari sebelumnya memakai warna redup, hari terpilih memakai teal */
+@theme {
+  --color-chart-muted: #a7cfcf;
+  --color-chart-accent: #128c8c;
+}
+
+/* Latar sidebar: teal PRD menurun halus ke teal lebih gelap (sesuai referensi UI) */
+.bg-sidebar {
+  background-color: var(--color-primary);
+  background-image: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+}
+
+/*
+ * Dasar sidebar "showroom": sorot cahaya teal di belakang mobil + lantai
+ * yang sedikit lebih gelap, supaya ilustrasi mobil terlihat berpijak.
+ */
+.sidebar-showroom {
+  background:
+    radial-gradient(ellipse 70% 42% at 50% 56%, color-mix(in oklab, var(--color-teal) 75%, transparent) 0%, transparent 100%),
+    radial-gradient(ellipse 95% 30% at 50% 100%, color-mix(in oklab, var(--color-navy) 70%, transparent) 0%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, transparent 70%, color-mix(in oklab, var(--color-navy) 35%, transparent) 100%);
 }

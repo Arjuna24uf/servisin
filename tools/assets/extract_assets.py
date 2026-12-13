@@ -110,7 +110,7 @@ def contact_sheet(items: list[tuple[str, Image.Image]], out_png: Path) -> None:
     sheet.save(out_png)
 
 
-def logo_variants(logo: Image.Image) -> dict[str, Image.Image]:
+def logo_variants(logo: Image.Image, base_id: str, wanted: list[str]) -> dict[str, Image.Image]:
     """
     Varian logo tanpa mengubah bentuknya:
     - light: bagian teal gelap jadi putih (untuk sidebar teal), gear oranye tetap.
@@ -123,10 +123,11 @@ def logo_variants(logo: Image.Image) -> dict[str, Image.Image]:
     light[..., :3] = np.where(is_orange[..., None], a[..., :3], 255)
     mono = a.copy()
     mono[..., :3] = 17
-    return {
-        "servisin-logo-light": Image.fromarray(light.astype(np.uint8), "RGBA"),
-        "servisin-logo-mono": Image.fromarray(mono.astype(np.uint8), "RGBA"),
+    variants = {
+        "light": Image.fromarray(light.astype(np.uint8), "RGBA"),
+        "mono": Image.fromarray(mono.astype(np.uint8), "RGBA"),
     }
+    return {f"{base_id}-{name}": variants[name] for name in wanted}
 
 
 def asset_status(asset: dict, config: dict, check: dict) -> str:
@@ -167,8 +168,8 @@ def main() -> None:
             "status": status,
         })
         previews.append((asset["id"], img))
-        if asset["id"] == "servisin-logo":
-            for vid, vimg in logo_variants(img).items():
+        if asset.get("variants"):
+            for vid, vimg in logo_variants(img, asset["id"], asset["variants"]).items():
                 vrel = Path(asset["dir"]) / f"{vid}.png"
                 vimg.save(OUT_DIR / vrel, optimize=True)
                 manifest.append({
@@ -180,7 +181,7 @@ def main() -> None:
                     "exportSize": {"w": vimg.width, "h": vimg.height},
                     "alpha": audit(vimg),
                     "module": "Sidebar gelap" if vid.endswith("light") else "Nota thermal / cetak",
-                    "derivedFrom": "servisin-logo (warna diubah, bentuk sama)",
+                    "derivedFrom": f"{asset['id']} (warna diubah, bentuk sama)",
                     "recommendedMaxDisplayPx": {"w": box["w"], "h": box["h"]},
                     "status": status,
                 })

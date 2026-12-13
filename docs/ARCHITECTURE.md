@@ -77,7 +77,7 @@ servisin/
 | K1 | React + Vite + Express (8.2, "such as") | **Next.js** (frontend + backend dalam satu project) | Deploy ke Vercel yang sudah dipilih pemilik; Express butuh hosting terpisah di Vercel. Tetap memenuhi validasi server, cek role server, dan transaksi atomic. |
 | K2 | Prisma | Prisma **7.10.1** | Tag `latest` di npm menunjuk 8.0.0-rc (belum stabil). |
 | K3 | Font Satoshi / Plus Jakarta Sans + Inter | **Plus Jakarta Sans** (judul), **Inter** (teks), **JetBrains Mono** (plat, kode, nominal nota) | Satoshi tidak tersedia di Google Fonts; mono membuat angka sejajar. |
-| K4 | Orange #F28C28 untuk CTA | Tetap dipakai sebagai aksen; tombol bertulisan putih memakai `orange-strong` #B5550A | Putih di atas #F28C28 hanya 2,45:1, gagal WCAG AA (4,5:1). Detail di `DESIGN_SYSTEM.md`. |
+| K4 | Orange #F28C28 untuk CTA | Tetap dipakai sebagai aksen; tombol bertulisan putih memakai `orange-strong` #AA4F09 | Putih di atas #F28C28 hanya 2,45:1, gagal WCAG AA (4,5:1). Detail di `DESIGN_SYSTEM.md`. |
 | K5 | Regex HP `^(?:08\|62)\d{8,11}$` | `^(?:08\|628)\d{7,11}$` | Regex PRD meloloskan `62123…` yang bukan nomor HP. |
 | K6 | Contoh bubble sort tanpa berhenti dini | Ditambah `break` bila satu putaran tanpa tukar | Lebih efisien; penghitung tetap akurat. |
 | K7 | Entitas `Roles` | Enum `Role` (ADMIN, KASIR) | Hanya dua role tetap; enum lebih sederhana dan aman. |

@@ -38,3 +38,26 @@ describe("kode dokumen", () => {
     expect(() => formatDocumentCode("INV", new Date(), 1000)).toThrow(RangeError);
   });
 });
+
+describe("format durasi & tanggal", () => {
+  it("durasi dibulatkan ke menit", async () => {
+    const { formatDuration } = await import("./index");
+    expect(formatDuration(45 * 60_000 + 30_000)).toBe("45 mnt");
+    expect(formatDuration(135 * 60_000)).toBe("2 jam 15 mnt");
+    expect(formatDuration(120 * 60_000)).toBe("2 jam");
+    expect(formatDuration(27 * 60 * 60_000)).toBe("1 hari 3 jam");
+    expect(formatDuration(-5)).toBe("0 mnt");
+  });
+
+  it("nama hari & tanggal singkat Bahasa Indonesia", async () => {
+    const { formatShortDate, formatShortWeekday } = await import("./index");
+    expect(formatShortWeekday(new Date("2026-12-13T03:00:00Z"))).toBe("Min");
+    expect(formatShortDate(new Date("2026-12-13T03:00:00Z"))).toBe("13 Des");
+  });
+
+  it("tanggal sedang untuk pill tanggal (mengikuti WIB)", async () => {
+    const { formatMediumDate } = await import("./index");
+    expect(formatMediumDate(new Date("2026-12-13T03:00:00Z"))).toBe("Minggu, 13 Des 2026");
+    expect(formatMediumDate(new Date("2026-12-08T18:30:00Z"))).toBe("Rabu, 09 Des 2026"); // 01.30 WIB
+  });
+});

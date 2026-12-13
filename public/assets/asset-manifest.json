@@ -22,7 +22,7 @@
       "transparentBorder": true,
       "opaqueRatio": 0.0
     },
-    "module": "Sidebar, login, nota (versi warna)",
+    "module": "Login, nota (versi warna)",
     "recommendedMaxDisplayPx": {
       "w": 241,
       "h": 142
@@ -88,6 +88,65 @@
     "recommendedMaxDisplayPx": {
       "w": 241,
       "h": 142
+    },
+    "status": "disetujui"
+  },
+  {
+    "id": "servisin-mark",
+    "path": "/assets/branding/servisin-mark.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      5
+    ],
+    "sourceBoundingBox": {
+      "x": 43,
+      "y": 62,
+      "w": 216,
+      "h": 100
+    },
+    "exportSize": {
+      "w": 260,
+      "h": 144
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Ikon logo untuk logo horizontal di sidebar (bagian dari servisin-logo yang sudah disetujui)",
+    "recommendedMaxDisplayPx": {
+      "w": 216,
+      "h": 100
+    },
+    "status": "disetujui"
+  },
+  {
+    "id": "servisin-mark-light",
+    "path": "/assets/branding/servisin-mark-light.png",
+    "sourceSheet": "design/reference/asset-sheet-01.webp",
+    "sourceObjectIds": [
+      5
+    ],
+    "sourceBoundingBox": {
+      "x": 43,
+      "y": 62,
+      "w": 216,
+      "h": 100
+    },
+    "exportSize": {
+      "w": 260,
+      "h": 144
+    },
+    "alpha": {
+      "hasAlpha": true,
+      "transparentBorder": true,
+      "opaqueRatio": 0.0
+    },
+    "module": "Sidebar gelap",
+    "derivedFrom": "servisin-mark (warna diubah, bentuk sama)",
+    "recommendedMaxDisplayPx": {
+      "w": 216,
+      "h": 100
     },
     "status": "disetujui"
   },

@@ -28,8 +28,8 @@ export function AppShell({ user, children }: AppShellProps) {
   return (
     <ToastProvider>
       <div className="flex min-h-dvh">
-        <aside className="hidden w-20 shrink-0 bg-primary md:block lg:w-64">
-          <div className="sticky top-0 h-dvh overflow-y-auto">
+        <aside className="bg-sidebar hidden w-20 shrink-0 md:block lg:w-[268px]">
+          <div className="sticky top-0 h-dvh overflow-y-auto [scrollbar-width:thin]">
             <Sidebar items={items} variant="rail" />
           </div>
         </aside>
@@ -37,8 +37,8 @@ export function AppShell({ user, children }: AppShellProps) {
         {drawerOpen && (
           <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
             <button type="button" className="absolute inset-0 bg-navy/50" onClick={() => setDrawerOpen(false)} aria-label="Tutup menu" />
-            <div className="relative h-full w-72 max-w-[85vw] overflow-y-auto shadow-2xl">
-              <button type="button" onClick={() => setDrawerOpen(false)} className="absolute top-4 right-3 z-10 grid size-9 place-items-center rounded-control text-white hover:bg-primary-hover" aria-label="Tutup menu">
+            <div className="bg-sidebar relative h-full w-72 max-w-[85vw] overflow-y-auto shadow-2xl">
+              <button type="button" onClick={() => setDrawerOpen(false)} className="absolute top-3 right-3 z-10 grid size-9 place-items-center rounded-control text-white hover:bg-white/10" aria-label="Tutup menu">
                 <X className="size-5" aria-hidden />
               </button>
               <Sidebar items={items} variant="drawer" onNavigate={() => setDrawerOpen(false)} />

@@ -90,3 +90,42 @@ export function parseWibDate(value: string): Date | null {
 export function toIsoDateWib(date: Date): string {
   return new Date(date.getTime() + WIB_OFFSET_MS).toISOString().slice(0, 10);
 }
+
+/**
+ * Lama waktu yang mudah dibaca, mis. "45 mnt", "2 jam 15 mnt", "1 hari 3 jam".
+ */
+export function formatDuration(milliseconds: number): string {
+  const totalMinutes = Math.max(0, Math.floor(milliseconds / 60_000));
+  const days = Math.floor(totalMinutes / 1440);
+  const hours = Math.floor((totalMinutes % 1440) / 60);
+  const minutes = totalMinutes % 60;
+  if (days > 0) return hours > 0 ? `${days} hari ${hours} jam` : `${days} hari`;
+  if (hours > 0) return minutes > 0 ? `${hours} jam ${minutes} mnt` : `${hours} jam`;
+  return `${minutes} mnt`;
+}
+
+const shortWeekdayFormatter = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", weekday: "short" });
+const shortDateFormatter = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short" });
+
+/**
+ * Nama hari singkat, mis. "Min", "Sen".
+ */
+export function formatShortWeekday(date: Date): string {
+  return shortWeekdayFormatter.format(date);
+}
+
+/**
+ * Tanggal singkat, mis. "13 Des".
+ */
+export function formatShortDate(date: Date): string {
+  return shortDateFormatter.format(date);
+}
+
+const mediumDateFormatter = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "2-digit", month: "short", year: "numeric" });
+
+/**
+ * Tanggal sedang, mis. "Selasa, 09 Des 2026" (pill tanggal di Beranda).
+ */
+export function formatMediumDate(date: Date): string {
+  return mediumDateFormatter.format(date);
+}

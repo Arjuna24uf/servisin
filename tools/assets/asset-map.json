@@ -4,7 +4,8 @@
   "_approvalNote": "defaultStatus berlaku untuk semua aset; aset tertentu bisa diberi \"status\" sendiri. Contact sheet disetujui pemilik proyek pada 2026-12-13.",
   "defaultStatus": "disetujui",
   "assets": [
-    { "id": "servisin-logo", "sheet": "asset-sheet-01", "ids": [5, 10], "dir": "branding", "module": "Sidebar, login, nota (versi warna)" },
+    { "id": "servisin-logo", "sheet": "asset-sheet-01", "ids": [5, 10], "dir": "branding", "module": "Login, nota (versi warna)", "variants": ["light", "mono"] },
+    { "id": "servisin-mark", "sheet": "asset-sheet-01", "ids": [5], "dir": "branding", "module": "Ikon logo untuk logo horizontal di sidebar (bagian dari servisin-logo yang sudah disetujui)", "variants": ["light"] },
 
     { "id": "vehicle-sedan-silver", "sheet": "asset-sheet-02", "ids": [1], "dir": "vehicles", "module": "Detail kendaraan, dashboard" },
     { "id": "vehicle-sedan-white", "sheet": "asset-sheet-01", "ids": [66], "dir": "vehicles", "module": "Detail kendaraan (alternatif)" },

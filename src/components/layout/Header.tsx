@@ -28,12 +28,12 @@ export function Header({ user, onOpenMenu }: HeaderProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-surface/95 px-4 backdrop-blur sm:px-6">
-      <button type="button" onClick={onOpenMenu} className="grid size-10 place-items-center rounded-control text-ink hover:bg-neutral-soft md:hidden" aria-label="Buka menu">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border/70 bg-canvas/90 px-4 backdrop-blur sm:px-6 lg:h-[72px] lg:px-8">
+      <button type="button" onClick={onOpenMenu} className="grid size-10 shrink-0 place-items-center rounded-control text-ink hover:bg-neutral-soft md:hidden" aria-label="Buka menu">
         <Menu className="size-5" aria-hidden />
       </button>
 
-      <form action="/pelanggan" role="search" className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-control border border-border bg-canvas px-3 focus-within:border-teal md:max-w-md">
+      <form action="/pelanggan" role="search" className="flex h-10 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-border bg-surface px-4 shadow-sm focus-within:border-teal md:max-w-md lg:h-11 lg:max-w-lg">
         <Search className="size-4 shrink-0 text-muted" aria-hidden />
         <label htmlFor="cari-global" className="sr-only">
           Cari plat, pelanggan, atau WO
@@ -46,14 +46,14 @@ export function Header({ user, onOpenMenu }: HeaderProps) {
           placeholder="Cari plat, pelanggan, atau WO..."
           className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-placeholder focus-visible:outline-none"
         />
-        <kbd className="hidden rounded border border-border bg-surface px-1.5 font-mono text-[11px] text-muted lg:inline">Ctrl K</kbd>
+        <kbd className="hidden shrink-0 rounded-[6px] border border-border bg-canvas px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted lg:inline">Ctrl + K</kbd>
       </form>
 
-      <div className="ml-auto flex items-center gap-1 sm:gap-2">
+      <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
         <button
           type="button"
           onClick={() => showToast("Belum ada notifikasi baru.", "info")}
-          className="grid size-10 place-items-center rounded-control text-ink hover:bg-neutral-soft"
+          className="grid size-10 place-items-center rounded-full border border-border bg-surface text-ink shadow-sm hover:bg-neutral-soft"
           aria-label="Notifikasi"
           title="Notifikasi"
         >

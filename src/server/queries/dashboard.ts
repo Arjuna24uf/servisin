@@ -1,6 +1,6 @@
 import "server-only";
 
-import { addDays, wibDayRange } from "@/domain/dates";
+import { addDays, startOfWibDay, toIsoDateWib, wibDayRange } from "@/domain/dates";
 import { bubbleSort, sortBy } from "@/domain/sorting/bubbleSort";
 import { toKanbanColumn, type KanbanColumn } from "@/domain/work-order/status";
 import { prisma } from "@/server/db";
@@ -17,7 +17,12 @@ export type CurrentService = {
   job: string;
   mechanic: string | null;
   column: KanbanColumn;
+  /** Waktu mobil masuk (WO dibuat). */
+  createdAt: Date;
 };
+
+/** Omzet satu hari untuk grafik mini. */
+export type RevenuePoint = { date: Date; isoDate: string; revenue: number };
 
 /** Satu baris "Sparepart Terlaris". */
 export type TopSparepart = { id: string; name: string; category: string; quantitySold: number; unit: string };
@@ -32,8 +37,12 @@ export type DashboardData = {
   dailyRevenueTarget: number;
   selected: DaySummary;
   previous: DaySummary;
+  /** Omzet 7 hari terakhir s.d. tanggal terpilih, urut lama → baru. */
+  revenueSeries: RevenuePoint[];
   carsInWorkshop: number;
   activeWorkOrders: number;
+  /** Jumlah WO yang selesai dikerjakan pada tanggal terpilih. */
+  finishedCount: number;
   statusCounts: Record<KanbanColumn, number>;
   currentServices: CurrentService[];
   topSpareparts: TopSparepart[];
@@ -106,6 +115,7 @@ async function getCurrentServices(): Promise<CurrentService[]> {
     job: row.items.length > 0 ? row.items.map((item) => item.name).join(", ") : row.complaint,
     mechanic: row.mechanic?.name ?? null,
     column: toKanbanColumn(row.workStatus, row.paymentStatus) ?? "ANTRE",
+    createdAt: row.createdAt,
   }));
 }
 
@@ -146,10 +156,51 @@ async function getLowStock(): Promise<LowStockItem[]> {
 }
 
 /**
+ * Jumlah WO berbeda yang statusnya berubah menjadi SELESAI pada hari WIB
+ * tersebut (dari riwayat status).
+ */
+async function getFinishedCount(date: Date): Promise<number> {
+  const { start, end } = wibDayRange(date);
+  const rows = await prisma.workOrderStatusHistory.groupBy({
+    by: ["workOrderId"],
+    where: { toStatus: "SELESAI", changedAt: { gte: start, lt: end } },
+  });
+  return rows.length;
+}
+
+/** Jumlah hari pada grafik omzet mini. */
+export const REVENUE_SERIES_DAYS = 7;
+
+/**
+ * Omzet per hari (WIB) selama 7 hari yang berakhir di `date`. Hari tanpa
+ * transaksi tetap muncul dengan nilai 0 supaya grafik tidak menipu.
+ */
+async function getRevenueSeries(date: Date): Promise<RevenuePoint[]> {
+  const firstDay = addDays(startOfWibDay(date), -(REVENUE_SERIES_DAYS - 1));
+  const { end } = wibDayRange(date);
+  const rows = await prisma.transaction.findMany({
+    where: { createdAt: { gte: firstDay, lt: end }, payment: { isNot: null } },
+    select: { createdAt: true, total: true },
+  });
+  const totals = new Map<string, number>();
+  for (const row of rows) {
+    const key = toIsoDateWib(row.createdAt);
+    totals.set(key, (totals.get(key) ?? 0) + row.total);
+  }
+  return Array.from({ length: REVENUE_SERIES_DAYS }, (_, index) => {
+    const day = addDays(firstDay, index);
+    // Pakai jam 12.00 WIB supaya label hari tidak bergeser karena zona waktu.
+    const noon = new Date(day.getTime() + 12 * 60 * 60 * 1000);
+    const isoDate = toIsoDateWib(noon);
+    return { date: noon, isoDate, revenue: totals.get(isoDate) ?? 0 };
+  });
+}
+
+/**
  * Kumpulkan seluruh data Beranda untuk tanggal yang dipilih.
  */
 export async function getDashboardData(date: Date): Promise<DashboardData> {
-  const [setting, selected, previous, statusCounts, currentServices, top, lowStock, totalWorkOrders] = await Promise.all([
+  const [setting, selected, previous, statusCounts, currentServices, top, lowStock, totalWorkOrders, revenueSeries, finishedCount] = await Promise.all([
     prisma.workshopSetting.findUnique({ where: { id: 1 } }),
     getDaySummary(date),
     getDaySummary(addDays(date, -1)),
@@ -158,6 +209,8 @@ export async function getDashboardData(date: Date): Promise<DashboardData> {
     getTopSpareparts(date),
     getLowStock(),
     prisma.workOrder.count(),
+    getRevenueSeries(date),
+    getFinishedCount(date),
   ]);
 
   return {
@@ -166,8 +219,10 @@ export async function getDashboardData(date: Date): Promise<DashboardData> {
     dailyRevenueTarget: setting?.dailyRevenueTarget ?? 0,
     selected,
     previous,
+    revenueSeries,
     carsInWorkshop: currentServices.length,
     activeWorkOrders: statusCounts.ANTRE + statusCounts.TUNGGU_ACC + statusCounts.DIKERJAKAN,
+    finishedCount,
     statusCounts,
     currentServices,
     topSpareparts: top.items,

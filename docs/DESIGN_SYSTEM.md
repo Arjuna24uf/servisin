@@ -23,12 +23,18 @@ dipakai sebagai class, misalnya `bg-primary`, `text-ink`, `border-border`.
 |---|---|---|
 | Putih di `primary` | 8,03 | ✅ |
 | Navy di `canvas` | 12,57 | ✅ |
-| Putih di `orange` #F28C28 | 2,45 | ❌ → pakai `orange-strong` #B5550A (4,92) |
+| Putih di `orange` #F28C28 | 2,45 | ❌ → pakai `orange-strong` #AA4F09 (5,48) |
 | Navy di `orange` #F28C28 | 5,55 | ✅ alternatif tombol oranye |
 | Putih di `teal` #128C8C | 4,07 | ❌ teks kecil → `teal-strong` #0F7676 (5,42) |
-| Putih di `success` | 3,78 | ❌ → `success-strong` #1B7F46 (5,04) |
-| Putih di `danger` | 4,22 | ❌ → `danger-strong` #C23B3B (5,27) |
+| Putih di `success` | 3,78 | ❌ → `success-strong` #197842 (5,52) |
+| Putih di `danger` | 4,22 | ❌ → `danger-strong` #B83838 (5,74) |
 | Putih di `warning` | 2,17 | ❌ → teks navy di atas warning |
+| Teks `-strong` di latar `-soft` pasangannya (badge, label stok) | 4,82–4,93 | ✅ (orange, info, success, danger, warning) |
+| `info-strong` | #276B9E | 5,70 di atas putih |
+
+> Desember 2026: orange-, success-, danger-, info-, dan warning-strong digelapkan
+> sedikit. Versi lama hanya 4,1–4,46:1 di atas latar `-soft` (badge status),
+> kurang dari batas WCAG AA 4,5:1 untuk teks kecil.
 
 ## Font
 
@@ -65,7 +71,7 @@ untuk empty state, hero login, kategori sparepart, dan metode bayar (lihat `ASSE
 | `primary-hover` | #13707A | hover menu sidebar |
 | `orange-strong-hover` | #9C4808 | hover tombol utama (putih di atasnya 6,28:1) |
 | `danger-strong-hover` | #A83232 | hover tombol bahaya |
-| `warning-strong` | #9A6412 | ikon/teks peringatan di atas putih (4,99:1) |
+| `warning-strong` | #925F11 | ikon/teks peringatan di atas putih (5,43:1) dan di atas `warning-soft` (4,86:1) |
 | `border-strong` | #C9D3D3 | garis input saat hover |
 | `placeholder` | #7B8A8F | teks placeholder input (3,57:1; placeholder bukan isi) |
 

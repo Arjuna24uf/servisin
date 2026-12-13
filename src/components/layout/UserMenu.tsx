@@ -3,16 +3,8 @@
 import { ChevronDown, LogOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { logoutAction } from "@/features/auth/actions";
+import { getInitials } from "@/lib/initials";
 import { ROLE_LABEL, type Role } from "@/server/auth/roles";
-
-/**
- * Inisial nama untuk avatar, mis. "Raka Aditya" -> "RA".
- */
-export function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/);
-  const initials = parts.length === 1 ? parts[0].slice(0, 2) : parts[0][0] + parts[parts.length - 1][0];
-  return initials.toUpperCase();
-}
 
 /**
  * Avatar + nama + role pengguna, dengan dropdown berisi tombol Keluar.
@@ -43,14 +35,14 @@ export function UserMenu({ name, email, role }: { name: string; email: string; r
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex items-center gap-2.5 rounded-control px-1.5 py-1 hover:bg-neutral-soft"
+        className="flex items-center gap-2.5 rounded-full py-1 pr-2 pl-1 hover:bg-neutral-soft"
       >
-        <span className="grid size-9 place-items-center rounded-full bg-primary text-sm font-bold text-white">{getInitials(name)}</span>
+        <span className="grid size-10 place-items-center rounded-full bg-primary text-sm font-bold text-white">{getInitials(name)}</span>
         <span className="hidden text-left leading-tight sm:block">
           <span className="block text-sm font-semibold text-ink">{name}</span>
           <span className="block text-xs text-muted">{ROLE_LABEL[role]}</span>
         </span>
-        <ChevronDown className="size-4 text-muted" aria-hidden />
+        <ChevronDown className="hidden size-4 text-muted sm:block" aria-hidden />
       </button>
       {open && (
         <div role="menu" className="absolute right-0 z-40 mt-2 w-60 rounded-control border border-border bg-surface p-1.5 shadow-card">

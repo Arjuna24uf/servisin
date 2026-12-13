@@ -36,7 +36,11 @@ Kolase UI tidak dipotong sama sekali.
 
 ## Hasil (38 file)
 
-- branding: `servisin-logo`, `servisin-logo-light` (sidebar teal), `servisin-logo-mono` (nota thermal)
+- branding: `servisin-logo`, `servisin-logo-light`, `servisin-logo-mono` (nota thermal),
+  `servisin-mark` + `servisin-mark-light` (ikon logo saja, dipakai di logo horizontal
+  sidebar: ikon + tulisan "SERVISIN" berupa teks HTML). `servisin-mark` adalah potongan
+  objek ikon dari `servisin-logo` yang sudah disetujui, jadi statusnya ikut `disetujui`.
+  Varian warna dibuat lewat field `"variants": ["light", "mono"]` di `asset-map.json`.
 - vehicles: `vehicle-sedan-silver`, `vehicle-sedan-white`
 - spareparts: `engine-oil`, `car-battery`, `oil-filter`, `brake-disc`, `car-tire`, `tire-stack`, `spark-plug`, `shock-absorber`, `air-filter`, `headlight-bulb`
 - workshop: `garage-hero`, `vehicle-on-lift`, `car-service-open-hood`, `workshop-tools`, `toolbox`
