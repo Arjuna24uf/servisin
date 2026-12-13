@@ -61,7 +61,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/berand
             <h1 className="font-heading text-2xl font-extrabold tracking-tight text-ink md:text-[28px]">Selamat Datang, {user.name.split(" ")[0]}</h1>
             {data.isDemo && <span className="rounded-full bg-orange-soft px-2.5 py-0.5 text-xs font-semibold text-orange-strong">Data demo</span>}
           </div>
-          <p className="mt-1 text-sm text-muted">Pantau operasional bengkel hari ini.</p>
+          <p className="mt-1 text-sm text-muted">{isToday ? "Pantau operasional bengkel hari ini." : "Melihat data tanggal sebelumnya."}</p>
         </div>
         <div className="self-start">
           <DateSelector value={toIsoDateWib(selectedDate)} max={toIsoDateWib(now)} label={formatMediumDate(selectedDate)} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import { cx } from "@/lib/cx";
 
 /** Satu titik grafik (teks sudah diformat di server). */
@@ -19,6 +19,22 @@ function toCoordinates(points: SparkPoint[]): { x: number; y: number }[] {
     x: (index / lastIndex) * 100,
     y: 100 - PADDING_Y - (point.value / max) * (100 - PADDING_Y * 2),
   }));
+}
+
+/** Jarak tooltip dari titik yang disorot (px). */
+const TOOLTIP_GAP = 10;
+
+/**
+ * Letak tooltip di samping titik yang disorot, tetap di dalam area grafik:
+ * titik di separuh kiri → tooltip di kanannya, separuh kanan → di kirinya.
+ * Tinggi tooltip tetap 46px, jadi posisi vertikalnya bisa dibatasi dengan
+ * CSS `clamp()` supaya tidak keluar grafik dan menutupi angka omzet.
+ */
+function tooltipPosition(coord: { x: number; y: number }): CSSProperties {
+  const top = `clamp(0px, calc(${coord.y}% - 23px), calc(100% - 46px))`;
+  return coord.x <= 50
+    ? { top, left: `calc(${coord.x}% + ${TOOLTIP_GAP}px)` }
+    : { top, right: `calc(${100 - coord.x}% + ${TOOLTIP_GAP}px)` };
 }
 
 /**
@@ -71,12 +87,10 @@ export function RevenueSparkline({ points, className }: { points: SparkPoint[]; 
       {shown !== null && (
         <span
           role="tooltip"
-          className={cx(
-            "pointer-events-none absolute bottom-full z-20 mb-1.5 rounded-[8px] bg-navy px-2.5 py-1.5 text-xs whitespace-nowrap text-white shadow-lg",
-            coords[shown].x > 60 ? "right-0" : coords[shown].x < 40 ? "left-0" : "left-1/2 -translate-x-1/2",
-          )}
+          className="pointer-events-none absolute z-20 flex h-[46px] flex-col justify-center rounded-[8px] bg-navy px-2.5 text-xs leading-4 whitespace-nowrap text-white shadow-lg"
+          style={tooltipPosition(coords[shown])}
         >
-          <strong className="block text-[13px]">{points[shown].valueLabel}</strong>
+          <strong className="text-[13px]">{points[shown].valueLabel}</strong>
           <span className="text-white/75">{points[shown].dateLabel}</span>
         </span>
       )}

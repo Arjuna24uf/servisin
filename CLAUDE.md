@@ -36,6 +36,68 @@ portofolio). Spesifikasi utama: `docs/SERVISIN_PRD.md`. Penyesuaian terhadap PRD
   di `asset-manifest.json`; tampilkan dengan `object-fit: contain`.
 - Jangan pakai emoji sebagai ikon.
 
+## Aturan UI/UX (dari pemilik)
+
+Kerjakan UI sebagai Senior Product Designer sekaligus Senior Frontend Engineer,
+bukan sekadar menulis JSX dan CSS.
+
+**Desain dulu**, sebelum mengubah halaman:
+1. Periksa tampilan yang sudah ada.
+2. Cocokkan dengan referensi Model A (`design/reference/ui-reference-model-a.webp`).
+3. Tentukan hierarki informasi.
+4. Tentukan layout untuk tiap ukuran layar dan rencanakan perilaku responsifnya sebelum menulis CSS.
+5. Pakai ulang token dan komponen yang sudah ada.
+
+**Responsif:** jangan cuma mengecilkan layout desktop. Rancang khusus untuk
+1440, 1024, 768, 430, 390, dan 360 px. Cegah:
+- scroll ke samping
+- komponen bertumpuk
+- teks terpotong
+- tabel tidak bisa dipakai
+- tinggi kartu tidak konsisten
+- navigasi menutupi aksi penting
+- gambar gepeng atau terpotong
+
+**Tampilan Model A dipertahankan:**
+- navigasi teal gelap
+- permukaan putih dan abu lembut
+- CTA oranye seperlunya
+- interaksi warna teal
+- jarak konsisten
+- kesan otomotif profesional
+
+Tanpa dekorasi yang tidak perlu. Utamakan hierarki, keterbacaan, dan efisiensi kerja.
+
+**Disiplin:**
+- Satu modul per waktu.
+- Jangan mengubah keputusan desain yang sudah disetujui tanpa menjelaskan alasannya dan mendapat persetujuan.
+- Jangan menambah fitur yang tidak diminta.
+- Jangan menyentuh modul lain.
+- Jangan mengganti komponen tanpa alasan.
+
+**Verifikasi visual** setelah implementasi:
+1. Jalankan aplikasi dan buka di browser sungguhan (Playwright).
+2. Ambil screenshot desktop dan HP, lalu periksa hasilnya.
+3. Bandingkan dengan referensi.
+4. Catat cacat, perbaiki, ulangi.
+
+Build sukses ≠ UI selesai.
+
+**Gambar:**
+- Pakai aset yang disetujui dan pertahankan rasio aslinya.
+- Gambar kendaraan dan sparepart memakai `object-fit: contain`.
+- Jangan memotong bagian penting dan jangan meregangkan gambar.
+- Periksa pinggiran PNG transparan.
+- Pakai ukuran gambar yang sesuai.
+
+**Modul baru dianggap selesai** bila:
+- fungsi utamanya jalan
+- layoutnya responsif
+- tampilannya di browser sudah diperiksa
+- interaksinya sudah dites
+- cacat visualnya sudah diperbaiki
+- fitur lain tidak rusak
+
 ## Aset
 
 Jangan mengedit `public/assets` manual. Ubah `tools/assets/asset-map.json`, lalu
