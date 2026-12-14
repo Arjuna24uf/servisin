@@ -3,6 +3,8 @@
 **Aplikasi kasir (POS) dan manajemen bengkel mobil modern.** Mencatat kendaraan masuk, work order (Kanban & ACC pelanggan), transaksi pembayaran & nota thermal 80mm, gudang sparepart/jasa non-negatif, laporan keuangan, serta laboratorium simulasi **Bubble Sort** interaktif dalam satu aplikasi web responsif (Desktop, Tablet, dan HP).
 
 > Status: **Selesai (Phase 0 – Phase 6 + QA & Upgrade UI Model A)**. Seluruh modul teruji (139 unit test Vitest + 29 E2E Playwright).
+>
+> **Demo Online (Vercel + Neon Postgres):** https://servisin-lyart.vercel.app
 
 ---
 
