@@ -13,7 +13,14 @@ function createPrismaClient(): PrismaClient {
   if (!connectionString) {
     throw new Error("DATABASE_URL belum diatur. Salin .env.example menjadi .env.");
   }
-  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  return new PrismaClient({
+    adapter: new PrismaPg({
+      connectionString,
+      max: 6,
+      idleTimeoutMillis: 20_000,
+      connectionTimeoutMillis: 10_000,
+    }),
+  });
 }
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };

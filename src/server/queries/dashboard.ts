@@ -68,28 +68,6 @@ export const TOP_SPAREPART_DAYS = 30;
 const OPEN_STATUSES = ["ANTRE", "TUNGGU_ACC", "DIKERJAKAN"] as const;
 
 /**
- * Omzet & jumlah transaksi lunas pada satu hari WIB.
- * Omzet = jumlah total transaksi yang sudah punya pembayaran.
- */
-async function getDaySummary(date: Date): Promise<DaySummary> {
-  const { start, end } = wibDayRange(date);
-  const result = await prisma.transaction.aggregate({
-    where: { createdAt: { gte: start, lt: end }, payment: { isNot: null } },
-    _sum: { total: true },
-    _count: { _all: true },
-  });
-  return { revenue: result._sum.total ?? 0, transactionCount: result._count._all };
-}
-
-/**
- * Jumlah WO yang DIBAYAR pada hari WIB tersebut (kolom "Lunas").
- */
-async function getPaidWorkOrderCount(date: Date): Promise<number> {
-  const { start, end } = wibDayRange(date);
-  return prisma.transaction.count({ where: { workOrderId: { not: null }, createdAt: { gte: start, lt: end }, payment: { isNot: null } } });
-}
-
-/**
  * WO yang mobilnya masih di bengkel (belum lunas & belum batal), urut dari
  * yang paling lama masuk memakai bubble sort.
  */
@@ -124,42 +102,6 @@ async function getCurrentServices(): Promise<CurrentService[]> {
 }
 
 /**
- * Sparepart paling laku dalam 30 hari terakhir. Database hanya menjumlahkan;
- * PENGURUTAN dilakukan dengan bubble sort (ketentuan tugas).
- */
-async function getTopSpareparts(date: Date, limit = 5): Promise<{ items: TopSparepart[]; stats: DashboardData["topSparepartsSortStats"] }> {
-  const { end } = wibDayRange(date);
-  const since = addDays(end, -TOP_SPAREPART_DAYS);
-  const sums = await prisma.transactionItem.groupBy({
-    by: ["sparepartId"],
-    where: { type: "SPAREPART", sparepartId: { not: null }, transaction: { createdAt: { gte: since, lt: end }, payment: { isNot: null } } },
-    _sum: { quantity: true },
-  });
-  const parts = await prisma.sparepart.findMany({
-    where: { id: { in: sums.map((row) => row.sparepartId!) } },
-    select: { id: true, name: true, category: true, unit: true },
-  });
-  const merged: TopSparepart[] = sums.flatMap((row) => {
-    const part = parts.find((p) => p.id === row.sparepartId);
-    return part ? [{ ...part, quantitySold: row._sum.quantity ?? 0 }] : [];
-  });
-  const { result, comparisons, swaps, passes } = bubbleSort(merged, (item) => item.quantitySold, "desc");
-  return { items: result.slice(0, limit), stats: { comparisons, swaps, passes } };
-}
-
-/**
- * Sparepart aktif dengan stok <= stok minimum, paling kritis di atas
- * (rasio stok/minimum terkecil, diurutkan bubble sort).
- */
-async function getLowStock(): Promise<LowStockItem[]> {
-  const rows = await prisma.sparepart.findMany({
-    where: { isActive: true, stock: { lte: prisma.sparepart.fields.minStock } },
-    select: { id: true, code: true, name: true, category: true, stock: true, minStock: true, unit: true },
-  });
-  return sortBy(rows, (row) => (row.minStock === 0 ? 0 : row.stock / row.minStock), "asc");
-}
-
-/**
  * Jumlah WO berbeda yang statusnya berubah menjadi SELESAI pada hari WIB
  * tersebut (dari riwayat status).
  */
@@ -176,46 +118,74 @@ async function getFinishedCount(date: Date): Promise<number> {
 export const REVENUE_SERIES_DAYS = 7;
 
 /**
- * Omzet per hari (WIB) selama 7 hari yang berakhir di `date`. Hari tanpa
- * transaksi tetap muncul dengan nilai 0 supaya grafik tidak menipu.
- */
-async function getRevenueSeries(date: Date): Promise<RevenuePoint[]> {
-  const firstDay = addDays(startOfWibDay(date), -(REVENUE_SERIES_DAYS - 1));
-  const { end } = wibDayRange(date);
-  const rows = await prisma.transaction.findMany({
-    where: { createdAt: { gte: firstDay, lt: end }, payment: { isNot: null } },
-    select: { createdAt: true, total: true },
-  });
-  const totals = new Map<string, number>();
-  for (const row of rows) {
-    const key = toIsoDateWib(row.createdAt);
-    totals.set(key, (totals.get(key) ?? 0) + row.total);
-  }
-  return Array.from({ length: REVENUE_SERIES_DAYS }, (_, index) => {
-    const day = addDays(firstDay, index);
-    // Pakai jam 12.00 WIB supaya label hari tidak bergeser karena zona waktu.
-    const noon = new Date(day.getTime() + 12 * 60 * 60 * 1000);
-    const isoDate = toIsoDateWib(noon);
-    return { date: noon, isoDate, revenue: totals.get(isoDate) ?? 0 };
-  });
-}
-
-/**
- * Kumpulkan seluruh data Beranda untuk tanggal yang dipilih.
+ * Kumpulkan seluruh data Beranda untuk tanggal yang dipilih dalam 1 gelombang
+ * query paralel (tanpa query berantai dan tanpa query transaksi berulang).
  */
 export async function getDashboardData(date: Date): Promise<DashboardData> {
-  const [setting, selected, previous, paidWorkOrders, currentServices, top, lowStock, totalWorkOrders, revenueSeries, finishedCount] = await Promise.all([
-    prisma.workshopSetting.findUnique({ where: { id: 1 } }),
-    getDaySummary(date),
-    getDaySummary(addDays(date, -1)),
-    getPaidWorkOrderCount(date),
+  const { start: selectedStart, end: selectedEnd } = wibDayRange(date);
+  const firstSeriesDay = addDays(startOfWibDay(date), -(REVENUE_SERIES_DAYS - 1));
+  const topSince = addDays(selectedEnd, -TOP_SPAREPART_DAYS);
+
+  const [setting, recentTransactions, currentServices, topSums, activeParts, totalWorkOrders, finishedCount] = await Promise.all([
+    prisma.workshopSetting.findUnique({ where: { id: 1 }, select: { name: true, demoData: true, dailyRevenueTarget: true } }),
+    prisma.transaction.findMany({
+      where: { createdAt: { gte: firstSeriesDay, lt: selectedEnd }, payment: { isNot: null } },
+      select: { createdAt: true, total: true, workOrderId: true },
+    }),
     getCurrentServices(),
-    getTopSpareparts(date),
-    getLowStock(),
+    prisma.transactionItem.groupBy({
+      by: ["sparepartId"],
+      where: { type: "SPAREPART", sparepartId: { not: null }, transaction: { createdAt: { gte: topSince, lt: selectedEnd }, payment: { isNot: null } } },
+      _sum: { quantity: true },
+    }),
+    prisma.sparepart.findMany({
+      where: { isActive: true },
+      select: { id: true, code: true, name: true, category: true, stock: true, minStock: true, unit: true },
+    }),
     prisma.workOrder.count(),
-    getRevenueSeries(date),
     getFinishedCount(date),
   ]);
+
+  // Hitung omzet 7 hari, hari terpilih, hari sebelumnya, dan jumlah WO lunas dari 1 query transaksi
+  const selectedIso = toIsoDateWib(selectedStart);
+  const previousIso = toIsoDateWib(addDays(selectedStart, -1));
+  const dailyTotals = new Map<string, number>();
+  const selected: DaySummary = { revenue: 0, transactionCount: 0 };
+  const previous: DaySummary = { revenue: 0, transactionCount: 0 };
+  let paidWorkOrders = 0;
+
+  for (const row of recentTransactions) {
+    const key = toIsoDateWib(row.createdAt);
+    dailyTotals.set(key, (dailyTotals.get(key) ?? 0) + row.total);
+    if (key === selectedIso) {
+      selected.revenue += row.total;
+      selected.transactionCount += 1;
+      if (row.workOrderId !== null) paidWorkOrders += 1;
+    } else if (key === previousIso) {
+      previous.revenue += row.total;
+      previous.transactionCount += 1;
+    }
+  }
+
+  const revenueSeries: RevenuePoint[] = Array.from({ length: REVENUE_SERIES_DAYS }, (_, index) => {
+    const day = addDays(firstSeriesDay, index);
+    const noon = new Date(day.getTime() + 12 * 60 * 60 * 1000);
+    const isoDate = toIsoDateWib(noon);
+    return { date: noon, isoDate, revenue: dailyTotals.get(isoDate) ?? 0 };
+  });
+
+  // Sparepart terlaris & stok menipis dari 1 query sparepart + Bubble Sort manual
+  const partMap = new Map(activeParts.map((part) => [part.id, part]));
+  const mergedTop: TopSparepart[] = topSums.flatMap((row) => {
+    const part = row.sparepartId ? partMap.get(row.sparepartId) : undefined;
+    return part ? [{ id: part.id, name: part.name, category: part.category, unit: part.unit, quantitySold: row._sum.quantity ?? 0 }] : [];
+  });
+  const topSorted = bubbleSort(mergedTop, (item) => item.quantitySold, "desc");
+  const lowStock = sortBy(
+    activeParts.filter((part) => part.stock <= part.minStock),
+    (row) => (row.minStock === 0 ? 0 : row.stock / row.minStock),
+    "asc",
+  );
 
   const snapshot = summarizeWorkshop(currentServices);
 
@@ -232,8 +202,12 @@ export async function getDashboardData(date: Date): Promise<DashboardData> {
     finishedWorkOrders: finishedCount,
     statusCounts: { ...snapshot.openCounts, LUNAS: paidWorkOrders },
     currentServices,
-    topSpareparts: top.items,
-    topSparepartsSortStats: top.stats,
+    topSpareparts: topSorted.result.slice(0, 5),
+    topSparepartsSortStats: {
+      comparisons: topSorted.comparisons,
+      swaps: topSorted.swaps,
+      passes: topSorted.passes,
+    },
     lowStock,
     hasAnyActivity: totalWorkOrders > 0 || selected.transactionCount > 0,
   };

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { AssetImage } from "@/components/AssetImage";
 import { isNavActive, type NavItem } from "@/features/navigation/navItems";
 import { NavIcon } from "./NavIcon";
@@ -52,6 +53,8 @@ function SidebarShowroom() {
  */
 export function Sidebar({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
+  const [optimistic, setOptimistic] = useState<{ from: string; href: string } | null>(null);
+  const effectivePath = optimistic && optimistic.from === pathname ? optimistic.href : pathname;
 
   return (
     <nav aria-label="Menu utama" className="flex min-h-full flex-col text-white">
@@ -61,11 +64,17 @@ export function Sidebar({ items }: { items: NavItem[] }) {
 
       <ul className="flex flex-col gap-1 px-3">
         {items.map((item) => {
-          const active = isNavActive(item.href, pathname);
+          const active = isNavActive(item.href, effectivePath);
           return (
             <li key={item.href} className={SEPARATED_HREFS.has(item.href) ? "mt-3 border-t border-white/15 pt-3" : undefined}>
               <Link
                 href={item.href}
+                prefetch
+                onClick={() => {
+                  if (!isNavActive(item.href, pathname)) {
+                    setOptimistic({ from: pathname, href: item.href });
+                  }
+                }}
                 aria-current={active ? "page" : undefined}
                 aria-label={item.label}
                 title={item.label}

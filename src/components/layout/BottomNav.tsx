@@ -78,8 +78,10 @@ function MoreSheet({ items, pathname, onClose }: { items: NavItem[]; pathname: s
 export function BottomNav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
+  const [optimistic, setOptimistic] = useState<{ from: string; href: string } | null>(null);
+  const effectivePath = optimistic && optimistic.from === pathname ? optimistic.href : pathname;
   const { primary, more } = splitMobileNav(items);
-  const moreActive = more.some((item) => isNavActive(item.href, pathname));
+  const moreActive = more.some((item) => isNavActive(item.href, effectivePath));
   const closeMore = useCallback(() => setMoreOpen(false), []);
 
   return (
@@ -90,10 +92,20 @@ export function BottomNav({ items }: { items: NavItem[] }) {
       >
         <ul className="grid grid-cols-5">
           {primary.map((item) => {
-            const active = isNavActive(item.href, pathname);
+            const active = isNavActive(item.href, effectivePath);
             return (
               <li key={item.href}>
-                <Link href={item.href} aria-current={active ? "page" : undefined} className={cx(TAB_CLASS, active ? "text-teal-strong" : "text-muted hover:text-ink")}>
+                <Link
+                  href={item.href}
+                  prefetch
+                  onClick={() => {
+                    if (!isNavActive(item.href, pathname)) {
+                      setOptimistic({ from: pathname, href: item.href });
+                    }
+                  }}
+                  aria-current={active ? "page" : undefined}
+                  className={cx(TAB_CLASS, active ? "text-teal-strong" : "text-muted hover:text-ink")}
+                >
                   {active && <ActiveMark />}
                   <NavIcon name={item.icon} className="size-5" />
                   {item.shortLabel}

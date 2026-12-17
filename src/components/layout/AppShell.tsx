@@ -6,6 +6,7 @@ import { navItemsForRole } from "@/features/navigation/navItems";
 import type { Role } from "@/server/auth/roles";
 import { BottomNav } from "./BottomNav";
 import { Header } from "./Header";
+import { NavigationProgress } from "./NavigationProgress";
 import { Sidebar } from "./Sidebar";
 
 type AppShellProps = { user: { name: string; email: string; role: Role }; children: ReactNode };
@@ -22,6 +23,7 @@ export function AppShell({ user, children }: AppShellProps) {
 
   return (
     <ToastProvider>
+      <NavigationProgress />
       <div className="flex min-h-dvh">
         <aside className="bg-sidebar hidden w-20 shrink-0 md:block xl:w-[268px]">
           <div className="sticky top-0 h-dvh overflow-y-auto [scrollbar-width:thin]">
