@@ -164,6 +164,17 @@ body {
   animation: swap-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Latar panggung showroom otomotif halaman Login */
+.login-showroom-bg {
+  background-color: #072e34;
+  background-image:
+    radial-gradient(ellipse 75% 48% at 50% 82%, rgb(24 168 158 / 0.34) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 38% at 92% 8%, rgb(242 140 40 / 0.22) 0%, transparent 62%),
+    radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px),
+    linear-gradient(165deg, #0b4950 0%, #073137 52%, #041d22 100%);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+}
+
 /*
  * Dasar sidebar "showroom": sorot cahaya teal halus di belakang mobil + lantai
  * gelap agar ilustrasi mobil terlihat menyatu seperti referensi Model A.

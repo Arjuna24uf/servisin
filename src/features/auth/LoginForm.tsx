@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, EyeOff, Lock, Mail, TriangleAlert } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Lock, Mail, TriangleAlert } from "lucide-react";
 import { useActionState, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
@@ -101,8 +101,17 @@ export function LoginForm({ next }: { next?: string }) {
         <span className="text-muted">Lupa password? Hubungi admin.</span>
       </div>
 
-      <Button type="submit" size="lg" loading={pending} loadingText="Memeriksa..." className="w-full">
-        Masuk
+      <Button
+        type="submit"
+        size="lg"
+        loading={pending}
+        loadingText="Memeriksa..."
+        className="h-12 w-full bg-linear-to-r from-[#ea7d18] to-[#f4942a] text-[15px] font-bold shadow-[0_8px_20px_-6px_rgb(234_125_24/0.55)] hover:from-[#d66d0e] hover:to-[#e5841d]"
+      >
+        <span className="inline-flex items-center justify-center gap-2">
+          <span>Masuk</span>
+          <ArrowRight className="size-4.5" aria-hidden />
+        </span>
       </Button>
     </form>
   );
